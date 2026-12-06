@@ -41,6 +41,7 @@
     - Search bar → Search Field
     - Custom title → Sidebar Title, Custom description → Sidebar Description
     - Home / Ask / Archive Link Title → Link Label
+    - Update Tab "Left corner" choice (now "Corner").
     - Update Tab text → Update Text
     - Activity 1–4 → Status 1–4
 
@@ -51,7 +52,6 @@
 - Update Tab Title option.
 - Font Size 11px, 17px and 18px.
 - Post Width 350px.
-- Update Tab "Left corner" choice (now "Corner").
 
 ## 2.2.1 (04 April 2025)
 
