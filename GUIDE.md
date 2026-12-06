@@ -1,4 +1,4 @@
-#Guide
+# Guide
 
 # Getting started
 
@@ -9,7 +9,7 @@ Broek is a responsive theme, so depending on your screen size, the customization
 
 ## Mobile theme
 
-Like previously mentioned, my themes are responsive. Tumblr provides its own mobile theme (looks like the app or dashboard on web browser). If you wish to use this theme for mobile as well, do the following:
+Like mentioned before, my themes are responsive. Tumblr provides its own mobile theme (looks like the app or dashboard on web browser). If you wish to use this theme for mobile as well, do the following:
 
 1. In your theme editor, scroll down to the bottom of the customization panel and click on **Advanced options**.
 2. Toggle off **Use default mobile theme** option.
@@ -29,46 +29,44 @@ Like previously mentioned, my themes are responsive. Tumblr provides its own mob
 
 # Upload images
 
-Optional images can be uploaded via the customization panel.
+Optional images can be uploaded via the customization panel. There are separate image options for light and dark mode. If you want to use the same for both, refrain from uploading the dark option.
 
-If you offer dark mode, there are separate image options for light and dark mode:
-
-| Image                   |
-| ----------------------- |
-| Sidebar image           |
-| Sidebar image dark mode |
+| Image         |
+| ------------- |
+| LIGHT Sidebar |
+| DARK Sidebar  |
 
 ---
 
 # Colours
 
-Here you can change the colours of the theme. If you're not offering dark mode, you don't need to worry about the dark mode colours.
+Broek has a light mode and a dark mode. On a visitor's first visit, the theme follows their device setting. Visitors can use the toggle to switch between light, system and dark.
 
-Click the circles where the colours are displayed to change them, and a box will appear with options to change colours. The 6-digit number with a `#` in front of it is a hex code for colours. As an alternative and more specific colour picker, you can go to a colour picker and choose a colour and copy the numbers. You can even pick from a photo.
+Here you can change the colours of the theme. Click the circles where the colours are displayed to change them, and a box will appear with options to change colours. The 6-digit number with a `#` in front of it is a hex code for colours. As an alternative and more specific colour picker, you can go to a colour picker and choose a colour and copy the numbers. You can even pick from a photo.
 
-Below you can click the colours to copy the original colours for the theme:
+Below you can see the original colours for the theme:
 
 ### Light mode
 
-| Option       | Colour    |
-| ------------ | --------- |
-| Text         | `#404040` |
-| Link         | `#a5a5a5` |
-| Background   | `#ffffff` |
-| Background 2 | `#f8f8f8` |
-| Borders      | `#e7e7e7` |
-| Accent       | `#d3bbac` |
+| Option               | Colour    |
+| -------------------- | --------- |
+| LIGHT Text           | `#3a3a3a` |
+| LIGHT Text Alt       | `#a8a8a8` |
+| LIGHT Background     | `#fdfdfd` |
+| LIGHT Background Alt | `#f7f7f7` |
+| LIGHT Borders        | `#e2e2e2` |
+| LIGHT Accent         | `#b88c5e` |
 
 ### Dark mode
 
-| Option       | Colour    |
-| ------------ | --------- |
-| Text         | `#fcfcfc` |
-| Link         | `#b1b1b1` |
-| Background   | `#181818` |
-| Background 2 | `#252525` |
-| Borders      | `#3b3b3b` |
-| Accent       | `#e1909c` |
+| Option              | Colour    |
+| ------------------- | --------- |
+| DARK Text           | `#fcfcfc` |
+| DARK Text Alt       | `#b7b7b7` |
+| DARK Background     | `#171717` |
+| DARK Background Alt | `#242424` |
+| DARK Borders        | `#414141` |
+| DARK Accent         | `#c48c52` |
 
 ---
 
@@ -76,7 +74,7 @@ Below you can click the colours to copy the original colours for the theme:
 
 Here you can select a variety of things from dropdown menus.
 
-## Blog Layout
+## Layout
 
 Choose between:
 
@@ -85,42 +83,91 @@ Choose between:
 | Left Sidebar  | Displays the sidebar on the left  |
 | Right Sidebar | Displays the sidebar on the right |
 
+## Layout Gap
+
+The gap between the sidebar and the posts. Choose between `3rem` (48px) and `7rem` (112px).
+
 ## Font Size
 
-Choose between `1.1rem` (11px) to `1.8rem` (18px).
+Choose between `0.75rem` (12px) and `1rem` (16px).
+
+## Corner Style
+
+This concerns the content boxes of the theme.
+
+| **Option** | **Description**       |
+| ---------- | --------------------- |
+| Rounded    | Rounded, soft corners |
+| Square     | Square, sharp corners |
 
 ## Post Width
 
-Choose between `350px`, `400px`, `450px`, `500px`, and `540px`.
+Choose between `400px`, `450px`, `500px`, and `540px`.
 
 `540px` is the standard post width on the Tumblr dashboard.
 
-## Photoset Gutter
+## Post Line Height
 
-The gutter is the gap between photos in photosets. Choose between `1px`–`4px`.
+The space between the lines of text in your posts.
+
+| **Option** | **Description**       |
+| ---------- | --------------------- |
+| Balanced   | Line height of `1.65` |
+| Tight      | Line height of `1.5`  |
+| Relaxed    | Line height of `1.75` |
+
+## User Header Style
+
+The header shown at the top of a post with the blog's name and avatar.
+
+| **Option** | **Description**                                             |
+| ---------- | ----------------------------------------------------------- |
+| Standard   | Avatar and username                                         |
+| Minimal    | No avatar, just the username with an accent-coloured bullet |
+| Capsule    | Username in a capsule shape                                 |
+
+## Photoset Corners
+
+This concerns the photos and photosets of the theme.
+
+| **Option** | **Description**       |
+| ---------- | --------------------- |
+| Rounded    | Rounded, soft corners |
+| Square     | Square, sharp corners |
+
+## Photoset Spacing
+
+The gap between photos in photosets. Choose between `1px`–`8px`.
 
 `4px` is the standard size on the dashboard.
 
-## Sidebar Image Size
+## Photoset Frame
 
-This controls the size of the sidebar image.
+Choose whether photos and photosets get a frame.
 
-Choose between `60px`, `80px`, or `100px`.
+| **Option** | **Description**            |
+| ---------- | -------------------------- |
+| None       | No frame                   |
+| Frame      | Adds a frame around photos |
 
-## Sidebar Image Shape
+## Photoset Frame Width
 
-Choose between:
+How thick the frame is. Choose between `1px`–`8px`.
 
-| **Option** | **Description**      |
-| ---------- | -------------------- |
-| Square     | Square image shape   |
-| Rounded    | Rounded image shape  |
-| Circle     | Circular image shape |
-| Blob       | Blob image shape     |
+This only has an effect when **Photoset Frame** is set to **Frame**.
 
-## Post Info
+## List Bullet Style
 
-Post info involves the dates, note count, and interactives like tags, reblog, and like buttons.
+Choose how bullet lists look in your posts.
+
+| **Option** | **Description**       |
+| ---------- | --------------------- |
+| Round Dot  | Lists use a round dot |
+| Dash       | Lists use a dash      |
+
+## Post Footer
+
+The post footer holds the pinned post label and the tags, reblog, and like buttons.
 
 | **Option** | **Description**        |
 | ---------- | ---------------------- |
@@ -131,19 +178,62 @@ Post info involves the dates, note count, and interactives like tags, reblog, an
 
 Choose how your tags are displayed.
 
-| **Option**  | **Description**                |
-| ----------- | ------------------------------ |
-| Always      | Displays the tags normally     |
-| Upon Toggle | Hides the tags behind a toggle |
+| **Option**    | **Description**                                                      |
+| ------------- | -------------------------------------------------------------------- |
+| Always        | Displays all the tags                                                |
+| Truncated     | Displays the first 3 tags and hides the rest behind a See all button |
+| Behind Toggle | Hides all the tags behind a toggle                                   |
+
+## Tags Case
+
+Choose how the letters in your tags are displayed.
+
+| **Option** | **Description**                   |
+| ---------- | --------------------------------- |
+| Default    | Tags are shown as they were typed |
+| Uppercase  | TAGS IN CAPITAL LETTERS           |
+| Lowercase  | tags in small letters             |
+
+## Sidebar Width
+
+How wide the sidebar is. Choose between `11rem` (176px) and `18rem` (288px).
+
+## Sidebar Image Size
+
+This controls the size of the sidebar image. Choose between `3rem` (48px) and `8rem` (128px).
+
+## Sidebar Image Shape
+
+Choose between:
+
+| **Option** | **Description**         |
+| ---------- | ----------------------- |
+| Square     | Square image shape      |
+| Rounded    | Rounded image shape     |
+| Circle     | Circular image shape    |
+| Capsule    | Capsule image shape     |
+| Blob 1     | First blob image shape  |
+| Blob 2     | Second blob image shape |
+
+## Featured Tags
+
+Choose how your featured tags are displayed.
+
+| **Option** | **Description**                                              |
+| ---------- | ------------------------------------------------------------ |
+| None       | Featured tags are shown as regular links in the navigation   |
+| Inline     | Featured tags are shown in the navigation, with a post count |
+| Separated  | Featured tags are shown in their own list, with a post count |
 
 ## Update Tab
 
-Choose whether the Update Tab is hidden or displayed in the top-left corner.
+Choose where the Update Tab is displayed.
 
-| **Option**  | **Description**                                |
-| ----------- | ---------------------------------------------- |
-| Hidden      | The Update Tab is hidden                       |
-| Left Corner | Displays the Update Tab in the top-left corner |
+| **Option** | **Description**                        |
+| ---------- | -------------------------------------- |
+| None       | The Update Tab is not displayed        |
+| Sidebar    | Displays the Update Tab in the sidebar |
+| Corner     | Displays the Update Tab in a corner    |
 
 ---
 
@@ -151,35 +241,17 @@ Choose whether the Update Tab is hidden or displayed in the top-left corner.
 
 Here you can toggle on/off a variety of options.
 
-## Hide Tumblr Controls
+## Search Field
 
-Toggle this on to hide the Tumblr controls behind a button in the top-right corner of the theme.
-
-## Dark Mode
-
-If you decide to offer Dark Mode, toggle this on. The Dark Mode detects if the visitor's operating system is on dark mode and displays that choice at first visit, with the option to toggle the other mode on/off.
+Toggle this on to display a search field in the sidebar.
 
 ## Center Post Column
 
-Toggle this on to centre the post column on the page instead of positioning it directly beside the sidebar.
+Toggle this on to centre the post column on the page.
 
-## Round Content Corners
+## Sidebar Image Border
 
-This concerns the content boxes of the theme.
-
-- **Off** — square, sharp corners.
-- **On** — rounded, soft corners.
-
-## Round Photo Corners
-
-This concerns the photos and photosets of the theme.
-
-- **Off** — square, sharp corners.
-- **On** — rounded, soft corners.
-
-## Search Bar
-
-Toggle this on to display a search bar in the sidebar.
+Toggle this on to add a border around the sidebar image.
 
 ---
 
@@ -193,25 +265,23 @@ You can freely decide on a Google Font of your choice for the main text of your 
 
 Default: `Inter`
 
-## Post Margin
+## Post Spacing
 
-The post margin is the gap between posts. Please keep a valid CSS length value in this field. If you don't want any gap, write `0rem`.
+The post spacing is the gap between posts. Please keep a valid CSS length value in this field. If you don't want any gap, write `0rem`.
 
-Default: `100px`
+Default: `8rem`
 
-## Custom Title
+## Sidebar Title
 
 The optional title displayed in the sidebar.
 
-Default: `lorem ipsum`
+Default: `Title goes here.`
 
-## Custom Description
+## Sidebar Description
 
-The optional description text.
+The optional description text displayed in the sidebar.
 
-It can contain HTML like links, bold, underline, or italic text.
-
-Default: `This is where your description text goes. Links and html is allowed.`
+Default: `This is where your description text goes.`
 
 ---
 
@@ -221,9 +291,10 @@ The following are text fields concerning the navigation links.
 
 | **Text Field**     | **Default** | **Description**                                 |
 | ------------------ | ----------- | ----------------------------------------------- |
-| Home Link Title    | `home`      | The label for the link to your blog's home page |
-| Ask Link Title     | `ask`       | The label for your Ask link                     |
-| Archive Link Title | `archive`   | The label for your archive link                 |
+| Home Link Label    | `Home`      | The label for the link to your blog's home page |
+| Ask Link Label     | `Ask`       | The label for your Ask link                     |
+| Submit Link Label  | `Submit`    | The label for your Submit link                  |
+| Archive Link Label | `Archive`   | The label for your archive link                 |
 
 The **Ask** link will only show up on your blog if you have enabled the respective option in your Tumblr blog settings.
 
@@ -231,9 +302,14 @@ Go to:
 
 `tumblr.com/settings/blog/[YOUR-BLOG-URL]`
 
-and enable the option there.
+and enable the option there. The same goes for the **Submit** link.
 
-The **Submit** link uses Tumblr's built-in **Submit** label and cannot be customised through the theme.
+### Ask and Submit page text
+
+| **Text Field**    | **Description**                                        |
+| ----------------- | ------------------------------------------------------ |
+| Ask Page Intro    | Optional text on your Ask page. Basic HTML is valid    |
+| Submit Page Intro | Optional text on your Submit page. Basic HTML is valid |
 
 ### Adding your own links
 
@@ -241,44 +317,41 @@ Your Tumblr pages appear in the navigation automatically.
 
 For your links to appear in the navigation, create or edit a Tumblr page and enable **Show a link to this page**, then give it a link title.
 
-If you need to link to a Tumblr tag page, or literally anywhere else on the internet, choose **Link** in the page type dropdown and give it a link title.
+If you need to link to a Tumblr tag page, or literally anywhere else on the internet, choose **Link** in the page type dropdown and give it a link title. (This is how featured tags are found as well).
 
 ---
 
 # Text fields: Update Tab
 
-The **Update Tab** title, update text, activity text fields, and activity icons control the content displayed in the Update Tab.
+The **Update Text**, status text fields, and status icons control the content displayed in the Update Tab.
 
-The Update Tab can be positioned in the top-left corner of the theme.
+You can learn about changing the icons under **Change icons**.
 
-The **Update Tab text** and activity text fields can contain HTML like links, etc. You can learn about changing the icons under **Change icons**.
+## Statuses
 
-## Activities
-
-| **Text Field**   | **Default**                                | **Description**                |
-| ---------------- | ------------------------------------------ | ------------------------------ |
-| Update tab Title | `Updates`                                  | The title displayed in the tab |
-| Update Tab text  | `updates text. Links and html is allowed.` | The introductory update text   |
-| Activity 1 Icon  | `television-simple`                        | The icon for Activity 1        |
-| Activity 1       | `watching`                                 | The text for Activity 1        |
-| Activity 2 Icon  | `headphones`                               | The icon for Activity 2        |
-| Activity 2       | `listening`                                | The text for Activity 2        |
-| Activity 3 Icon  | `books`                                    | The icon for Activity 3        |
-| Activity 3       | `reading`                                  | The text for Activity 3        |
-| Activity 4 Icon  | `game-controller`                          | The icon for Activity 4        |
-| Activity 4       | `playing`                                  | The text for Activity 4        |
+| **Text Field** | **Default**          | **Description**              |
+| -------------- | -------------------- | ---------------------------- |
+| Update Text    | `Here is an update.` | The introductory update text |
+| Status 1 Icon  | `clapperboard`       | The icon for Status 1        |
+| Status 1       | `watching`           | The text for Status 1        |
+| Status 2 Icon  | `disc-3`             | The icon for Status 2        |
+| Status 2       | `listening`          | The text for Status 2        |
+| Status 3 Icon  | `library-big`        | The icon for Status 3        |
+| Status 3       | `reading`            | The text for Status 3        |
+| Status 4 Icon  | `dices`              | The icon for Status 4        |
+| Status 4       | `playing`            | The text for Status 4        |
 
 You can change both the icon and the text to whatever you want.
 
-If you delete the text from an **Activity [#]** field, that activity will be hidden. If you delete the text from an **Activity [#] Icon** field, the activity will remain but the icon will be hidden.
+If you delete the text from a **Status [#]** field, that status will be hidden. If you delete the text from a **Status [#] Icon** field, the status will remain but the icon will be hidden.
 
 ---
 
 # Change icons
 
-You're able to change the four activity icons in the Update Tab. For this theme, I'm utilizing **Phosphor Icons**.
+You're able to change the four status icons in the Update Tab. For this theme, I'm utilizing **Lucide Icons**.
 
-1. Go to `phosphoricons.com`.
+1. Go to `lucide.dev/icons`.
 2. Search for the icon you want.
 3. Click on your chosen icon.
 4. Copy the name of the icon.
@@ -286,10 +359,10 @@ You're able to change the four activity icons in the Update Tab. For this theme,
 
 For example:
 
-`television-simple`
+`clapperboard`
 
 or:
 
-`game-controller`
+`dices`
 
-The icon name should be entered into the respective **Activity [#] Icon** field.
+The icon name should be entered into the respective **Status [#] Icon** field.

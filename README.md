@@ -1,17 +1,29 @@
-# Broek Tumblr Theme
+<h1 align="center">Broek</h1>
 
-A responsive Tumblr theme with a single post column and a sticky sidebar that can sit on the left or right. Optional dark mode, search bar, update tab and Tumblr controls. Full support of NPF posts.
+<p align="center">
+  A responsive Tumblr theme with a single post column and a sticky sidebar.
+</p>
 
-![Broek preview](screenshot.png)
+<p align="center">
+  <img src="https://img.shields.io/badge/version-3.0.0-d3bbac" alt="Version 3.0.0">
+  <img src="https://img.shields.io/badge/license-CC%20BY--NC--ND%204.0-lightgrey" alt="License CC BY-NC-ND 4.0">
+</p>
+
+| Light mode                                   | Dark mode                                  |
+| -------------------------------------------- | ------------------------------------------ |
+| ![Broek in light mode](screenshot_light.png) | ![Broek in dark mode](screenshot_dark.png) |
+
+## Features
+
+- Single post column with a sticky sidebar on the left or right
+- Light, dark and system mode
+- Search field and update tab
+- Full support of NPF posts
 
 ## Preview
 
-Two examples with different options turned on:
-
-- [Preview 1](https://flipseprvs.tumblr.com/broek1)
-- [Preview 2](https://flipseprvs.tumblr.com/broek2)
-
-Theme post: [Broek on Tumblr](https://mournstera.tumblr.com/post/699826674523652096)
+- Live preview: [broek-theme.tumblr.com](https://broek-theme.tumblr.com/)
+- Theme post: [Tumblr](https://mournstera.tumblr.com/post/699826674523652096)
 
 ## Install and customize
 
@@ -29,4 +41,6 @@ Broek Tumblr Theme, distributed by **Mournstera**, is licensed under the [Creati
 
 ## Credits
 
-© Flipse / [@mournstera](https://mournstera.tumblr.com) · [Credit page](https://mournstera.tumblr.com/credit)
+© Flipse / [@mournstera](https://mournstera.tumblr.com)
+
+- Icons by [Lucide](https://lucide.dev)

@@ -1,2315 +1,3370 @@
-<!----------------------------------------------------
-
-    TUMBLR THEME: Broek - © Flipse / @mournstera
-    - Version 2.2.1
-    
-    RELEASED:   02 November 2022
-    UPDATED:    04 April 2025
-    
-    CREDITS:            mournstera.tumblr.com/credit
-    TERMS OF USE:       mournstera.tumblr.com/themes 
-
------------------------------------------------------>   
 <!DOCTYPE html>
-<html lang="en" {block:ifDarkMode}data-theme="light"{/block:ifDarkMode}> 
+<html 
+    lang="en" 
+    data-theme="" 
+    data-theme-mode="" 
+    class="{block:TagPage}tag_page{/block:TagPage} {block:SearchPage}search_page{/block:SearchPage} {block:DayPage}day_page{/block:DayPage} {block:SubmitPage}submit_page{/block:SubmitPage} {block:AskPage}ask_page{/block:AskPage} {block:IndexPage}index_page{/block:IndexPage} {block:PermalinkPage}permalink_page{/block:PermalinkPage} {select:Layout} {select:Corner Style} {select:Post Line Height} {select:User Header Style} {select:Photoset Frame} {select:Photoset Corners} {select:List Bullet Style} {select:Post Footer} {select:Tags} {select:Tags Case} {select:Sidebar Image Shape} {select:Featured Tags} {select:Update Tab} {block:ifSearchField}has--search{/block:ifSearchField} {block:ifCenterPostColumn}layout--center-post{/block:ifCenterPostColumn} {block:ifSidebarImageBorder}deco-border{/block:ifSidebarImageBorder}">
+
 <head>
-
-<title>{title}{block:PermalinkPage}{block:PostSummary}: {PostSummary}{/block:PostSummary}{/block:PermalinkPage} {block:TagPage}/ #{Tag}{/block:TagPage} {block:SearchPage}| search: {SearchQuery}{/block:SearchPage}</title>
-<link rel="shortcut icon" href="{Favicon}"/>
-<link rel="alternate" type="application/rss+xml" href="{RSS}"/>
-{block:Description}
-<meta name="description" content="{MetaDescription}"/>
-{/block:Description}
-{NewPostStyles}
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-
-{block:ifDarkMode}
-<script> 
-    const storedTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    if (storedTheme) {
-      document.documentElement.setAttribute("data-theme", storedTheme); 
-    }
-</script>
-{/block:ifDarkMode}
-
+<!-- 
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║  TUMBLR THEME: Broek                                                      ║
+║  © Flipse / @mournstera.tumblr.com                                        ║
+║                                                                           ║
+║  Released:  02 November 2022                                              ║
+║  Updated:   06 December 2026                                              ║
+║  Version:   3.0.0                                                         ║
+║                                                                           ║
+║  Post:      mournstera.tumblr.com/post/699826674523652096                 ║
+║  Credits:   github.com/flipsewtf/tumblr-theme-broek#credits               ║
+║                                                                           ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║                                                                           ║
+║  LICENSE: CC BY-NC-ND 4.0                                                 ║
+║  See full terms of use: mournstera.tumblr.com/themes                      ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+-->
 {block:Options}
-<meta name="image:Sidebar image" content=""/>
-<meta name="image:Sidebar image dark mode" content=""/>
+<meta name="image:LIGHT Sidebar" content=""/>
+<meta name="image:DARK Sidebar" content=""/>
 
-<meta name="color:Text" content="#404040"/>
-<meta name="color:Link" content="#a5a5a5"/>
-<meta name="color:Background" content="#ffffff"/>
-<meta name="color:Background 2" content="#f8f8f8"/>
-<meta name="color:Borders" content="#e7e7e7"/>
-<meta name="color:Accent" content="#d3bbac"/>
+<meta name="color:LIGHT Text" content="#3a3a3a"/>
+<meta name="color:LIGHT Text Alt" content="#a8a8a8"/>
+<meta name="color:LIGHT Background" content="#fdfdfd"/>
+<meta name="color:LIGHT Background Alt" content="#f7f7f7"/>
+<meta name="color:LIGHT Borders" content="#e2e2e2"/>
+<meta name="color:LIGHT Accent" content="#b88c5e"/>
 
-<meta name="color:Dark mode Text" content="#fcfcfc"/>
-<meta name="color:Dark mode Link" content="#b1b1b1"/>
-<meta name="color:Dark mode Background" content="#181818"/>
-<meta name="color:Dark mode Background 2" content="#252525"/>
-<meta name="color:Dark mode Borders" content="#3b3b3b"/>
-<meta name="color:Dark mode Accent" content="#e1909c"/>
+<meta name="color:DARK Text" content="#fcfcfc"/>
+<meta name="color:DARK Text Alt" content="#b7b7b7"/>
+<meta name="color:DARK Background" content="#171717"/>
+<meta name="color:DARK Background Alt" content="#242424"/>
+<meta name="color:DARK Borders" content="#414141"/>
+<meta name="color:DARK Accent" content="#c48c52"/>
 
-<meta name="select:Blog layout" content="left" title="Left sidebar"/>
-<meta name="select:Blog layout" content="right" title="Right sidebar"/>
+<meta name="select:Font Size" content="0.75rem" title="12px"/>
+<meta name="select:Font Size" content="0.8125rem" title="13px"/>
+<meta name="select:Font Size" content="0.875rem" title="14px"/>
+<meta name="select:Font Size" content="0.9375rem" title="15px"/>
+<meta name="select:Font Size" content="1rem" title="16px"/>
 
-<meta name="select:Font size" content="1.1rem" title="11px"/>
-<meta name="select:Font size" content="1.2rem" title="12px"/> 
-<meta name="select:Font size" content="1.3rem" title="13px"/> 
-<meta name="select:Font size" content="1.4rem" title="14px"/>
-<meta name="select:Font size" content="1.5rem" title="15px"/> 
-<meta name="select:Font size" content="1.6rem" title="16px"/> 
-<meta name="select:Font size" content="1.7rem" title="17px"/> 
-<meta name="select:Font size" content="1.8rem" title="18px"/>
+<meta name="select:Layout" content="layout--left" title="Left Sidebar">
+<meta name="select:Layout" content="layout--right" title="Right Sidebar">
 
-<meta name="select:Post width" content="350px"/>
-<meta name="select:Post width" content="400px"/>
-<meta name="select:Post width" content="450px"/>
-<meta name="select:Post width" content="500px"/>
-<meta name="select:Post width" content="540px"/>
+<meta name="select:Layout Gap" content="3rem" title="3rem (48px)"/>
+<meta name="select:Layout Gap" content="4rem" title="4rem (64px)"/>
+<meta name="select:Layout Gap" content="4.5rem" title="4.5rem (72px)"/>
+<meta name="select:Layout Gap" content="5rem" title="5rem (80px)"/>
+<meta name="select:Layout Gap" content="6rem" title="6rem (96px)"/>
+<meta name="select:Layout Gap" content="7rem" title="7rem (112px)"/>
 
-<meta name="select:Photoset gutter" content="1px" title="1px"/>
-<meta name="select:Photoset gutter" content="2px" title="2px"/>
-<meta name="select:Photoset gutter" content="3px" title="3px"/>
-<meta name="select:Photoset gutter" content="4px" title="4px"/>
+<meta name="select:Corner Style" content="corners--rounded" title="Rounded">
+<meta name="select:Corner Style" content="corners--sharp" title="Square">
 
-<meta name="select:Sidebar image size" content="60px">
-<meta name="select:Sidebar image size" content="80px">
-<meta name="select:Sidebar image size" content="100px">
+<meta name="select:Post Width" content="25rem" title="400px"/>
+<meta name="select:Post Width" content="28.125rem" title="450px"/>
+<meta name="select:Post Width" content="31.25rem" title="500px"/>
+<meta name="select:Post Width" content="33.75rem"  title="540px"/>
 
-<meta name="select:Sidebar image shape" content="square" title="square">
-<meta name="select:Sidebar image shape" content="rounded" title="rounded">
-<meta name="select:Sidebar image shape" content="circle" title="circle">
-<meta name="select:Sidebar image shape" content="blob" title="blob">
+<meta name="select:Post Line Height" content="leading--balanced" title="Balanced (1.65)"/>
+<meta name="select:Post Line Height" content="leading--tight" title="Tight (1.5)"/>
+<meta name="select:Post Line Height" content="leading--relaxed" title="Relaxed (1.75)"/>
 
-<meta name="select:Post info" content="post-icons" title="icons">
-<meta name="select:Post info" content="post-text" title="text">
+<meta name="select:User Header Style" content="userheader--stand" title="Standard"/>
+<meta name="select:User Header Style" content="userheader--min" title="Minimal"/>
+<meta name="select:User Header Style" content="userheader--capsule" title="Capsule"/>
 
-<meta name="select:Display tags" content="tags-always" title="always">
-<meta name="select:Display tags" content="tags-upon" title="upon toggle">
+<meta name="select:Photoset Corners" content="photo-corners--rounded" title="Rounded"/>
+<meta name="select:Photoset Corners" content="photo-corners--sharp" title="Square"/>
 
-<meta name="select:Update Tab" content="hidden" title="hidden">
-<meta name="select:Update Tab" content="left-corner" title="Left corner">
+<meta name="select:Photoset Spacing" content="0.0625rem" title="1px"/>
+<meta name="select:Photoset Spacing" content="0.125rem" title="2px"/>
+<meta name="select:Photoset Spacing" content="0.1875rem" title="3px"/>
+<meta name="select:Photoset Spacing" content="0.25rem" title="4px"/>
+<meta name="select:Photoset Spacing" content="0.3125rem" title="5px"/>
+<meta name="select:Photoset Spacing" content="0.375rem" title="6px"/>
+<meta name="select:Photoset Spacing" content="0.4375rem" title="7px"/>
+<meta name="select:Photoset Spacing" content="0.5rem" title="8px"/>
 
-<meta name="if:Hide tumblr controls" content=""/>
-<meta name="if:Dark mode" content=""/>
-<meta name="if:Center post column" content=""/>
-<meta name="if:Round content corners" content=""/>
-<meta name="if:Round photo corners" content=""/>
-<meta name="if:Search bar" content=""/>
+<meta name="select:Photoset Frame" content="photo-frame--none" title="None"/>
+<meta name="select:Photoset Frame" content="photo-frame--active" title="Frame"/>
 
-<meta name="text:Body font"  content="Inter"/>
-<meta name="text:Post margin" content="100px"/>
+<meta name="select:Photoset Frame Width" content="0.0625rem" title="1px"/>
+<meta name="select:Photoset Frame Width" content="0.125rem" title="2px"/>
+<meta name="select:Photoset Frame Width" content="0.1875rem" title="3px"/>
+<meta name="select:Photoset Frame Width" content="0.25rem" title="4px"/>
+<meta name="select:Photoset Frame Width" content="0.3125rem" title="5px"/>
+<meta name="select:Photoset Frame Width" content="0.375rem" title="6px"/>
+<meta name="select:Photoset Frame Width" content="0.4375rem" title="7px"/>
+<meta name="select:Photoset Frame Width" content="0.5rem" title="8px"/>
 
-<meta name="text:Custom title" content="lorem ipsum"/>
-<meta name="text:Custom description" content="This is where your description text goes. Links and html is allowed."/>
+<meta name="select:List Bullet Style" content="ul--dot" title="Round Dot"/>
+<meta name="select:List Bullet Style" content="ul--ndash" title="Dash"/>
 
-<meta name="text:Home Link Title" content="home"/>
-<meta name="text:Ask Link Title" content="ask"/>
-<meta name="text:Archive Link Title" content="archive"/>
+<meta name="select:Post Footer" content="controls--icons" title="Icons"/>
+<meta name="select:Post Footer" content="controls--text" title="Text"/>
 
-<meta name="text:Update tab Title" content="Updates"/>
-<meta name="text:Update Tab text" content="updates text. Links and html is allowed."/>
-<meta name="text:Activity 1 icon" content="television-simple"/>
-<meta name="text:Activity 1" content="watching"/>
-<meta name="text:Activity 2 icon" content="headphones"/>
-<meta name="text:Activity 2" content="listening"/>
-<meta name="text:Activity 3 icon" content="books"/>
-<meta name="text:Activity 3" content="reading"/>
-<meta name="text:Activity 4 icon" content="game-controller"/>
-<meta name="text:Activity 4" content="playing"/>
-{/block:Options} 
+<meta name="select:Tags" content="tags--always" title="Always">
+<meta name="select:Tags" content="tags--truncated" title="Truncated">
+<meta name="select:Tags" content="tags--hidden" title="Behind Toggle">
 
-<link href="https://static.tumblr.com/qudkd6d/OcDnl99gb/style.css" rel="stylesheet" type="text/css"/>
-<link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/scale-subtle.css">
+<meta name="select:Tags Case" content="tags-case--none" title="Default">
+<meta name="select:Tags Case" content="tags-case--uppercase" title="Uppercase">
+<meta name="select:Tags Case" content="tags-case--lowercase" title="Lowercase">
+
+<meta name="select:Sidebar Width" content="11rem" title="11rem (176px)"/>
+<meta name="select:Sidebar Width" content="12rem" title="12rem (192px)"/>
+<meta name="select:Sidebar Width" content="13rem" title="13rem (208px)"/>
+<meta name="select:Sidebar Width" content="14rem" title="14rem (224px)"/>
+<meta name="select:Sidebar Width" content="15rem" title="15rem (240px)"/>
+<meta name="select:Sidebar Width" content="16rem" title="16rem (256px)"/>
+<meta name="select:Sidebar Width" content="17rem" title="17rem (272px)"/>
+<meta name="select:Sidebar Width" content="18rem" title="18rem (288px)"/>
+
+<meta name="select:Sidebar Image Size" content="3rem" title="3rem (48px)">
+<meta name="select:Sidebar Image Size" content="4rem" title="4rem (64px)">
+<meta name="select:Sidebar Image Size" content="4.5rem" title="4.5rem (72px)">
+<meta name="select:Sidebar Image Size" content="5rem" title="5rem (80px)"/>
+<meta name="select:Sidebar Image Size" content="6rem" title="6rem (96px)"/>
+<meta name="select:Sidebar Image Size" content="7rem" title="7rem (112px)"/>
+<meta name="select:Sidebar Image Size" content="8rem" title="8rem (128px)"/>
+
+<meta name="select:Sidebar Image Shape" content="sb-img--square" title="Square">
+<meta name="select:Sidebar Image Shape" content="sb-img--rounded" title="Rounded">
+<meta name="select:Sidebar Image Shape" content="sb-img--circle" title="Circle">
+<meta name="select:Sidebar Image Shape" content="sb-img--capsule" title="Capsule">
+<meta name="select:Sidebar Image Shape" content="sb-img--blob1" title="Blob 1">
+<meta name="select:Sidebar Image Shape" content="sb-img--blob2" title="Blob 2">
+
+<meta name="select:Featured Tags" content="featured-tags--none" title="None"/>
+<meta name="select:Featured Tags" content="featured-tags--inline" title="Inline"/>
+<meta name="select:Featured Tags" content="featured-tags--outside" title="Separated"/>
+
+<meta name="select:Update Tab" content="update--none" title="None"/>
+<meta name="select:Update Tab" content="update--sidebar" title="Sidebar"/>
+<meta name="select:Update Tab" content="update--corner" title="Corner"/>
+
+<meta name="if:Search Field" content=""/>
+<meta name="if:Center Post Column" content=""/>
+<meta name="if:Sidebar Image Border" content=""/>
+
+<meta name="text:Body Font" content="Inter"/>
+<meta name="text:Post Spacing" content="8rem"/> 
+
+<meta name="text:Sidebar Title"  content="Title goes here."/>
+<meta name="text:Sidebar Description" content="This is where your description text goes."/>
+
+<meta name="text:Home Link Label" content="Home"/>
+<meta name="text:Ask Link Label" content="Ask"/>
+<meta name="text:Submit Link Label"  content="Submit"/>
+<meta name="text:Archive Link Label" content="Archive"/>
+
+<meta name="text:Ask Page Intro" content="Optional text or content on your Ask page. Basic HTML is valid."/>
+<meta name="text:Submit Page Intro" content="Optional text or content on your Submit page. Basic HTML is valid."/>
+
+<meta name="text:Update Text" content="Here is an update."/>
+<meta name="text:Status 1 Icon" content="clapperboard"/>
+<meta name="text:Status 1" content="watching"/>
+<meta name="text:Status 2 Icon" content="disc-3"/>
+<meta name="text:Status 2" content="listening"/>
+<meta name="text:Status 3 Icon" content="library-big"/>
+<meta name="text:Status 3" content="reading"/>
+<meta name="text:Status 4 Icon" content="dices"/>
+<meta name="text:Status 4" content="playing"/>
+{/block:Options}
+ 
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+@{name} | {Title}{block:PermalinkPage}{block:PostSummary} — {PlaintextPostSummary}{/block:PostSummary}{/block:PermalinkPage}{block:TagPage} — #{PlaintextTag}{/block:TagPage}{block:SearchPage} — {lang:Search}: {PlaintextSearchQuery}{/block:SearchPage}
+</title>
+
+<script>
+    const stored = localStorage.getItem('theme-mode');
+    const prefersDark = window.matchMedia(
+        '(prefers-color-scheme: dark)',
+    ).matches;
+    const mode = stored || 'system';
+    const theme =
+        mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+    document.documentElement.classList.add('no-transition');
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.documentElement.classList.remove('no-transition');
+    });
+</script>
+
+<link rel="icon" href="{Favicon}">
+<link rel="alternate" type="application/rss+xml" title="{name} RSS Feed" href="{RSS}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{Title}">
+<meta property="og:title" content="{Title}{block:PermalinkPage}{block:PostSummary} — {PlaintextPostSummary}{/block:PostSummary}{/block:PermalinkPage}{block:TagPage} — #{PlaintextTag}{/block:TagPage}{block:SearchPage} — {lang:Search}: {PlaintextSearchQuery}{/block:SearchPage}">
+<meta property="og:image" content="{PortraitURL-128}">
+<meta property="og:image:width" content="128">
+<meta property="og:image:height" content="128">
+
+{block:IndexPage}
+{block:Description}
+<meta name="description" content="{PlaintextMetaDescription}">
+<meta property="og:description" content="{PlaintextMetaDescription}">
+{/block:Description}
+{/block:IndexPage}
+
+{block:PermalinkPage}
+{block:Posts}
+{block:PostSummary}
+<meta name="description" content="{PlaintextPostSummary}">
+<meta property="og:description" content="{PlaintextPostSummary}">
+{/block:PostSummary}
+
+{block:NotReblog}
+<meta name="author" content="{Name}">
+{/block:NotReblog}
+
+{block:Date}
+<meta name="date" content="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}" scheme="YYYY-MM-DD">
+{/block:Date}
+
+<link rel="canonical" href="{Permalink}">
+<meta property="og:url" content="{Permalink}">
+{/block:Posts}
+{/block:PermalinkPage}
+
+{block:IndexPage}
+<meta property="og:url" content="{BlogURL}">
+{/block:IndexPage}
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={text:Body font}:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@500..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family={text:Body Font}:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
 
 <style>
-/* Theme Options */
-:root {
-    --font1: '{text:Body font}', sans-serif;
-    --font-size: {select:Font size};
-    --post-width: {select:Post width};
-    --gutter: {select:Photoset gutter};
-    --sb-width: 190px;
-    --sb-icon: {select:Sidebar image size};
-    --line-height: 1.8;
-    
-    --gap1: 1.2rem;
-    --gap2: 1.5rem;
-    --gap3: 2.2rem;
-    --gap4: 3.5rem;
-    --gap5: 4rem;
-    
-    --gap-vert: 5rem;
-    --gap-hori: 8rem;
-    
-    --gap-post-margin: {text:Post margin};
-    --gap-top-bottom: 10rem;
-    --text-margin: 1.8rem;
-    
-{block:ifRoundPhotoCorners}
-    --photo-corners: 0.6rem;
-{/block:ifRoundPhotoCorners}
+/* -------- ROOT VARIABLES ----------------------------------------------- */
 
-{block:ifRoundContentCorners}
-    --round1: 0.5rem;
-    --round2: 0.7rem;
-    --round3: 1rem; 
-    --round4: 1.7rem;
-    --circle: 100%;
-{/block:ifRoundContentCorners}
-    --NPF-Audio-Image-Size: 85px;
+:root {
+    --color--text: {color:LIGHT Text};
+    --color--text-alt: {color:LIGHT Text Alt};
+    --color--bg: {color:LIGHT Background};
+    --color--bg-alt: {color:LIGHT Background Alt};
+    --color--border: {color:LIGHT Borders};
+    --color--accent: {color:LIGHT Accent};
 }
-:root{block:ifDarkMode}, html[data-theme='light']{/block:ifDarkMode} {
-    --mode-transform: translateY(0px);
-    --active-blob: calc(translateY(100%));
-    --light-on: flex;
-    --light-off: none;
-    --c-text: {RGBcolor:Text};
-    --c-link: {RGBcolor:Link};
-    --c-bg1: {RGBcolor:Background};
-    --c-bg2: {RGBcolor:Background 2};
-    --c-border: {RGBcolor:Borders};
-    --c-acc1: {RGBcolor:Accent};
-    --NPF-Audio-Buttons-Color: rgba({RGBcolor:Text});
-}
-{block:ifDarkMode}
+
 html[data-theme='dark'] {
-    --mode-transform: translateY(14px);
-    --active-blob: calc(translateY(50%));
-    --light-on: none;
-    --light-off: flex;
-    --c-text: {RGBcolor:Dark mode Text};
-    --c-link: {RGBcolor:Dark mode Link};
-    --c-bg1: {RGBcolor:Dark mode Background};
-    --c-bg2: {RGBcolor:Dark mode Background 2};
-    --c-border: {RGBcolor:Dark mode Borders};
-    --c-acc1: {RGBcolor:Dark mode Accent};
-    --NPF-Audio-Buttons-Color: rgba({RGBcolor:Dark mode Text});
+    --color--text: {color:DARK Text};
+    --color--text-alt: {color:DARK Text Alt};
+    --color--bg: {color:DARK Background};
+    --color--bg-alt: {color:DARK Background Alt};
+    --color--border: {color:DARK Borders};
+    --color--accent: {color:DARK Accent};
 }
-html.theme-transition,
-html.theme-transition *,
-html.theme-transition *:before,
-html.theme-transition *:after {
-  transition: 0.0s !important;
-  transition-delay: 0 !important;
+
+:root {
+    /* -------------------- TYPOGRAPHY */
+    
+    --font-family--primary: '{text:Body Font}', system-ui, sans-serif;
+    --font-family--mono: 'Inconsolata', Monospace;
+    --font-size: {select:Font Size};
+    --font-size--post-heading1: calc(var(--font-size) * 1.5);
+    --font-size--post-heading2: calc(var(--font-size) * 1.25);
+    --font-size--post-heading3: calc(var(--font-size) * 1.1);
+    --line-height--heading: 1.2;
+    --line-height--text: var(--line-height-base);
+    
+    /* -------------------- LAYOUT */
+    
+    --page-pad-y: clamp(2rem, 6vw, 4.5rem);
+    --page-pad-x: clamp(1.25rem, 4vw, 3rem);
+    --layout--gap: 6rem;
+    --layout--post-column: 100%;
+    
+    /* -------------------- POST */
+    
+    --post--article-margin: {text:Post Spacing};
+    --post--photoset-frame-width: {select:Photoset Frame Width};
+    --post--photoset-spacing: {select:Photoset Spacing};
+    --post--flow: 1.25rem;
+    --post--margin: 1.5rem;
+    
+    /* -------------------- SCALES */
+    
+    --px1: 0.0625rem;
+    --px2: 0.125rem;
+    --px3: 0.1875rem;
+    --px4: 0.25rem;
+    --px5: 0.3125rem;
+    --px6: 0.375rem;
+    --px8: 0.5rem;
+    --px10: 0.625rem;
+    --space-xs: 0.75rem;
+    --space-sm: 1rem;
+    --space-md: 1.25rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-xxl: 3rem;
+    --space-xxxl: 5rem;
+
+    /* -------------------- MOTION */
+    
+    --transition-snappy: 0.14s cubic-bezier(0.25, 0.8, 0.3, 1);
+    --transition-smooth: 0.34s cubic-bezier(0.46, 0.03, 0.52, 0.96);
+
+    /* -------------------- SHARED PIECES */
+    
+    --sidebar-image-size: {select:Sidebar Image Size};
+    --icon-size: calc(var(--font-size) + var(--px6));
+    --ball: calc(var(--font-size) - var(--px6));
 }
-{/block:ifDarkMode}
-/* -------------------------------------  css resets */
-*,*::before,*::after {
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    -moz-osx-font-smoothing: grayscale;
-    box-sizing: border-box;
+
+/* -------- LINE-HEIGHTS ----------------------------------------------- */
+
+html.leading--tight {
+    --line-height-base: 1.5;
 }
-* {
-    margin: 0;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(var(--c-acc1)) rgba(var(--c-bg1));
+
+html.leading--balanced {
+    --line-height-base: 1.65;
 }
+
+html.leading--relaxed {
+    --line-height-base: 1.75;
+}
+
+/* -------- BORDER RADIUS ----------------------------------------------- */
+
+html.corners--rounded {
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-full: 9999px;
+}
+
+html.photo-corners--rounded {
+    --radius--photo: 0.5rem;
+}
+
+/* -------- RESETS ------------------------------------------------------- */
 
 .tmblr-iframe-pushdown {
-    padding-top: 0!important;
+    padding-top: 0 !important;
 }
-html {
-    height: 100%;
-    font-size: 62.5%;
-    scrollbar-width: thin;
+
+.tmblr-iframe--app-cta-button {
+    display: none !important;
 }
-ul, ol {
-    padding: 0;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
+
+* {
+    margin: 0;
+}
+
 button,
 textarea,
 select {
     font: inherit;
 }
+
 button {
-    outline: none;
     border: 0;
-    background: transparent;
+    background-color: transparent;
     padding: 0;
     display: inherit;
     cursor: pointer;
     color: inherit;
+    text-transform: inherit;
 }
-input{
+
+input {
     font: inherit;
     border: none;
     outline: 0;
     padding: 0;
     background-color: transparent;
 }
-p,h1,h2,h3,h4,h5,h6 {
-    overflow-wrap: break-word;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: pretty;
 }
 
-/* ------------------------------------- selection */
-::-moz-selection {
-    background-color: rgba(var(--c-acc1));
-    color:rgba(var(--c-text));
-}
-::selection {
-    background-color: rgba(var(--c-acc1));
-    color:rgba(var(--c-text)); 
-}
-/* ------------------------------------- scrollbar */
-::-webkit-scrollbar {
-    width: 16px;
-    background-color: rgba(var(--c-bg1));
-}
-::-webkit-scrollbar-thumb {
-    background: rgba(var(--c-acc1));
-    border: 5px solid rgba(var(--c-bg1));
-    border-radius: 10px;
-}
-::-webkit-scrollbar-track {
-    background-color: rgba(var(--c-bg1));
-}
-/* ------------------------------------- tooltips */
-.tippy-box[data-theme~='custom'] {
-    font-size: var(--font-size);
-    font-weight: 500;
-    text-align:center;
-    padding: 8px;
-    color: rgba(var(--c-bg1));
-    border: 0px solid rgba(var(--c-border));
-    border-radius: var(--round1);
-    background-color: rgba(var(--c-text));
-    text-transform: lowercase;
-    margin: 18px;
-    z-index: 99;
-}
-@keyframes smooth-fade {
-    from {
-        opacity: 0;
-        transform: scale(0.8) translateY(2px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-
-.tippy-box[data-animation='smooth-fade'] {
-    animation: smooth-fade .3s ease-out;
-}
-
-/* ------------------------------------- tumblr lightbox */
-.vignette, #vignette {
-    opacity:0;
-}
-.lightbox-image, #tumblr_lightbox img {
-    box-shadow:none !important;
-    border-radius:0 !important;
-    max-width:none;
-}
-.tmblr-lightbox, #tumblr_lightbox {
-    background-color: rgba(var(--c-bg1),.90)!important;
-}
-.tmblr-iframe--gdpr-banner,
-.tmblr-iframe--app-cta-button,
-.gdpr-banner {
-    display: none !important;
-}
-/* ------------------------------------- general */
-body {
-    font-family:var(--font1);
-    font-size: var(--font-size);
-    color: rgba(var(--c-text));
-    background-color: rgba(var(--c-bg1));
-    height: 100%;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
-    overflow-y: scroll;
-    line-height: 1;
-    font-weight: 400;
-}
-a {
-    color:rgba(var(--c-link));
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-a:hover {
-    color: rgba(var(--c-acc1)); 
-    transition: all 0.2s ease;
-}
-.flex {
-	display: flex;
-}
-.centered {
-	align-items: center;
-	justify-content: center;
-}
-.align-center {
-	align-items: center;
-}
-.justify-center {
-	justify-content: center;
-}
-.wrap {
-    flex-wrap: wrap;
-}
-.gap1 {
-    gap: var(--gap1);
-}
-.gap2 {
-    gap: var(--gap2);
-}
-.gap3 {
-    gap: var(--gap3);
-}
-.gap4 {
-    gap: var(--gap4);
-}
-.gap5 {
-    gap: var(--gap5);
-}
-/* -------------------------------------  containers */
-.page-container {
-    display: flex;
-    flex-direction: column;
-    min-height: 100dvh;
-    justify-content: space-between;
-}
-main {
-    display: grid;
-    gap: var(--gap-vert) var(--gap-hori);
-    justify-items: center;
-    justify-content: center;
-    margin: var(--gap-top-bottom) 0;
-}
-.left main {
-    grid-template-areas:  "sb post";
-    {block:ifCenterPostColumn}
-    margin-right: calc(var(--gap-hori) + var(--sb-width));
-    {/block:ifCenterPostColumn}
-}
-.right main {
-    grid-template-areas:  "post sb";
-    {block:ifCenterPostColumn}
-    margin-left: calc(var(--gap-hori) + var(--sb-width));
-    {/block:ifCenterPostColumn}
-}
-
-footer.footer-bottom {
-    text-align: center;
-    padding: var(--gap3);
-    letter-spacing: 1px;
-    font-weight: 500;
-}
-/* -------------------------------------  sb */
-aside {
-    z-index: 20;
-    grid-area: sb;
-    width: var(--sb-width);
-}
-.sb-inner {
-    flex-direction: column;
-    position: sticky;
-    top: var(--gap-top-bottom);
-}
-.left .sb-inner {
-    align-items: flex-end;
-}
-.right .sb-inner {
-    align-items: flex-start;
-}
-.sidebar-icon {
-    width: var(--sb-icon);
-    margin-bottom: var(--gap2);
-}
-.sidebar-icon img {
-    width: var(--sb-icon);
-    height: var(--sb-icon);
-    overflow: hidden;
-}
-.sidebar-icon.rounded img{
-    border-radius: 0.6em;
-}
-.sidebar-icon.circle img {
-    background-color: rgba(var(--c-acc1));
-    padding: 7px;
-    border-radius: 100%;
-}
-.sidebar-icon.blob img{
-    -webkit-clip-path: url(#blob); 
-    clip-path: url("#blob");
-}
-img.sb-image-light {
-    display: var(--light-on);
-}
-img.sb-image-dark {
-    display: var(--light-off);
-}
-svg.hide-it {
-    position: absolute;
-    width: 0px;
-    height: 0px;
-}
-.sb-title {
-    line-height: 1.3;
-    font-size: 1.3em;
-    font-weight: 700;
-    margin-bottom: 4px;
-}
-.left .sb-title{
-    text-align: right;
-}
-.right .sb-title{
-    text-align: left;
-}
-.sb-description {
-    line-height: 1.5;
-}
-.left .sb-description{
-    text-align: right;
-}
-.right .sb-description{
-    text-align: left;
-}
-.dots {
-    display: flex;
-    gap: 6px;
-    margin: 2rem 0;
-}
-.dots span {
-    content: '';
-    height: 0.7rem;
-    width: 0.7rem;
-    border-radius: 100%;
-    background-color: rgba(var(--c-acc1));
-    opacity: 0.7;
-}
-.dots span:first-of-type {
-    opacity: 0.4;
-}
-.dots span:last-of-type {
-    opacity: 1;
-}
-
-form.search {
-{block:ifNotSearchBar}
-    display: none!important;
-{/block:ifNotSearchBar}
-    justify-content: space-between;
-    max-width: 100%;
-    border: 1px solid rgba(var(--c-border));
-    margin-bottom: var(--gap3);
-    border-radius: var(--round1);
-}
-form.search:focus-within {
-    background-color: rgba(var(--c-bg2));
-}
-form.search button.search {
-    cursor: pointer;
-    color: rgba(var(--c-text));
-    padding: 0.6rem;
-    border-right: 1px solid rgba(var(--c-border));
-}
-form.search button.search svg {
-    width: 1.5em;
-    height: 1.5em;
-    stroke-width: 2;
-    stroke: rgba(var(--c-acc1));
-}
-form.search:focus-within button.search svg {
-    stroke: rgba(var(--c-text));
-}
-form.search input {
-    max-width: 100%;
-    color: rgba(var(--c-link));
-    width: 100%;
-    padding: 0 var(--gap1);
-    overflow: hidden;
-}
-form.search input::placeholder {
-    padding:0px!important;
-    color: rgba(var(--c-text));
-    opacity: 1;
-}
-
-nav.menu {
-    width: 100%;
-    margin-top: var(--gap1);
-}
-nav.menu ul { 
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-}
-.left nav.menu ul {
-    align-items: flex-end;
-}
-.right nav.menu ul {
-    align-items: flex-start;
-}
-nav.menu ul li {
-    cursor: pointer; 
-    display: flex;
-}
-.left nav.menu ul li a {
-    color: var(--c-text);
-    display: flex;
-    flex-direction: row;
-    border-right: 1px solid rgba(var(--c-border));
-    padding: 0.7rem 2.5rem 0.7rem 0px;
-    align-items: center;
-}
-.right nav.menu ul li a {
-    color: var(--c-text);
-    display: flex;
-    flex-direction: row;
-    border-left: 1px solid rgba(var(--c-border));
-    padding: 0.7rem 0 0.7rem 2.5rem;
-    align-items: center;
-}
-a.current-page {
-    padding: 0!important;
-}
-nav.menu ul li a:hover {
-    color: rgba(var(--c-link));
-}
-.left nav.menu ul li a.current-page::after {
-    content: '';
-    width: 0.5rem;
-    height: 100%;
-    background-color: rgba(var(--c-acc1));
-    margin: 0 -0.3rem 0 2.3rem;
-    padding: 1.3rem 0;
-}
-.right nav.menu ul li a.current-page::before {
-    content: '';
-    width: 0.5rem;
-    height: 100%;
-    background-color: rgba(var(--c-acc1));
-    margin: 0 2.3rem 0 -0.3rem;
-    padding: 1.3rem 0;
-}
-
-/* -------------------------------------  pagination */
-
-.pagi-wrap {
-    justify-content: center;
-    width: 100%;
-}
-nav.pagi {
-    flex-wrap: wrap;
-    justify-content: center;
-}
-nav.pagi a[class*="page"] {
-    color: rgba(var(--c-text));
-    background-color: rgba(var(--c-bg2));
-    border-radius: var(--circle);
-    cursor: not-allowed;
-    border: 1px solid rgba(var(--c-border));
-    overflow: hidden;
-    font-size: 1.5em;
-    padding: 0.6rem;
-}
-nav.pagi a.has_page {
-    cursor: pointer;
-}
-nav.pagi a[class*="page"] span.pagi-icon {
-    opacity: 0.2;
-}
-nav.pagi a.has_page span.pagi-icon {
-    opacity: 1;
-}
-
-
-nav.pagi a.has_page:hover {
-    color: rgba(var(--c-acc1));
-}
-span.current_page {
-    font-weight: 600;
-}
-/* -------------------------------------  post */
-section {
-    grid-area: post;
-    width: var(--post-width);
-}
-article {
-    width: 100%;
-{block:IndexPage}
-    margin-bottom: var(--gap-post-margin);
-{/block:IndexPage}
-}
-.post-content {
-}
-/*  lineheight */
-:is(.post-content p, .post-content ul, .post-content ol, article h1, article h2, .post-content blockquote, .post-content .question, ol.notes, footer.footer-bottom) {
-    line-height: var(--line-height);
-}
-/* -------------------------------------  article, captions etc. */
-article .poll-post a.poll-row,
-article div.npf-link-block,
-article figcaption.audio-caption, /* o.g. npf tumblr audio */
-article figcaption.npf-audio-wrapper,
-article figcaption.legacy-audio-wrapper,
-article h1,
-article h2,
-article h3,
-article ul,
-article ol,
-article pre,
-article blockquote,
-article .caption p,
-article .replies p,
-article .question p {
-	margin: var(--text-margin) 0;
-}
-article ul, article ol {
-    padding-left: var(--text-margin);
-}
-article ol li, article ul li {
-    padding-left: var(--gap1);
-}
-article ul li:hover::marker,
-article ol li:hover::marker {
-    color: rgb(var(--c-acc1));
-}
-article h2 {
-    font-size: 1.3em;
+h1 {
+    font-size: 2em;
     font-weight: 700;
 }
-article h1, .poll-post .poll-question {
-    font-size: 1.5em;
+
+h2 {
+    font-size: var(--font-size--post-heading1);
     font-weight: 700;
 }
-article h3 {
-    font-size: 1.1em;
+
+h3 {
+    font-size: var(--font-size--post-heading2);
     font-weight: 700;
 }
-.reblog-content p:last-of-type,
-article .caption p:last-of-type {
-	margin-bottom: var(--text-margin);
-}
-/*  user reblogs and original */
-.reblog-header {
-    margin: var(--text-margin) 0 var(--text-margin) 0;
-}
-.reblog-header:is(:not(.original)) {
 
-}
-.reblog-header img {
-    max-width: 2em;
-    height: auto;
-    border-radius: var(--round1);
-}
-.reblog-header .user {
-    color: rgba(var(--c-text));
+h4 {
+    font-size: var(--font-size--post-heading3);
     font-weight: 600;
 }
-.reblog-header a.user:hover {
-    color: rgba(var(--c-acc1));
-}
-span.deactivated:after {
-    content:'deactivated';
-    font-weight: 400;
-    opacity:0;
-    transition: all 0.2s ease;
-    margin-left: 10px;
-}
-.reblog-header:hover span.deactivated:after {
-    opacity:0.7;
-}
-.reblog-content {
-	padding-bottom: 0;
-}
-p:empty {
-	display: none;
-}
-/* -------------------------------------  photoset stuff. */
-.photo-single {
-    cursor: pointer;
-}
-figure.tmblr-full:is(:not(:last-of-type)) {
-    margin-bottom: var(--gutter);
-}
-figure:is(:not(:last-of-type)) {
-    margin-bottom: var(--gutter);
-}
-article img {
-	display: block;
-}
-article iframe,
-article img {
-    max-width: 100%;
-    height: auto;
-}
-.post-content div.npf_row {
-    margin-bottom: calc(var(--gutter) - 4px);
-}
-.post-content div.npf_row:last-child {
-    margin-bottom: 0;
-}
 
-.post-content div.npf_row .npf_col {
-    margin-right: calc(var(--gutter) - 4px); 
-}
-.post-content div.npf_row .npf_col:last-child {
-    margin-right: 0;
-}
-.npf_row:only-of-type,
-.legacy-photoset,
-.legacy-photo img,
-.npf-photos,
-.more_photoset {
-    border-radius: var(--photo-corners);
-    overflow:hidden;
-    margin: auto;
-}
-.npf_row:only-of-type,
-.legacy-photoset,
-.npf-photos {
-    max-width: fit-content;
-}
-
-.npf-photos:has(+figure) {
-    border-radius: var(--photo-corners) var(--photo-corners) 0 0; 
-}
-.npf-photos + figure {
-    overflow: hidden;
-    max-width: fit-content;
-    border-radius: 0 0 var(--photo-corners) var(--photo-corners);
-    margin: var(--gutter) auto auto;
-}
-/* ------------  blockquotes */
-.post-content blockquote {
-    border-left: 1px solid rgba(var(--c-border));
-    padding-left: var(--text-margin);
-    margin: var(--text-margin) var(--text-margin);
-}
-.post-content blockquote p {
-    margin: 0!important;
-}
-/* ------------ link style in posts*/
-:where(.post-content p, .post-content ul, .post-content ol, .post-content blockquote, .updates, .sb-description ) a {
-    border-bottom: 1px solid rgba(var(--c-acc1));
-    padding-bottom: 2px;
-}
-/* ------------------------------------ alt. description */
-.popover.tutorial {
-    padding: var(--gap3)!important;
-    background-color: rgba(var(--c-text))!important;
-    color: rgba(var(--c-bg1))!important;
-}
-.popover {
-    border-radius: var(--round1)!important;
-    font: inherit!important;
-    box-shadow: none!important;
-}
-.popover.tutorial .content, .popover.tutorial .title {
-    color: rgba(var(--c-bg1))!important;
-}
-.popover.tutorial .title {
-    font-weight: 700!important;
-    font-size: 1.2em!important;
-}
-.popover.tutorial .content {
-    font-size: inherit!important;
-}
-.popover.tutorial .ok_button {
-    color: rgba(var(--c-bg1))!important;
-    cursor: pointer!important;
-}
-/* ------------ styling different ps */
-small, sup, sub, big, p.npf_quote {
-    font-size: inherit;
-    font-family: inherit;
-    vertical-align: inherit;
-}
-p.npf_quirky {
-    line-height: inherit;
-    font-size: 1.6em;
-}
-pre {
-    white-space: initial;
-    margin: 0;
-}
-code {
-    line-height: inherit !important;
-    background: transparent;
-    font-size: inherit !important;
-    word-wrap: break-word;
-}
-/* -------------------------------------  post footer */
-footer.info {
-    margin-top: var(--gap4);
-{block:PermalinkPage}
-    padding-top: var(--gap1);
-    border-top: 1px solid rgba(var(--c-border));
-{/block:PermalinkPage}
-}
-.info-inner {
-    justify-content: space-between;
-}
-.info-inner a {
-    color: rgba(var(--c-text));
-}
-.info-inner a:hover {
-    color: rgba(var(--c-acc1));
-}
-.line-xl {
-    height: 1px;
-    width: 100%;
-    content: '';
-    background-color: rgba(var(--c-border));
-}
-.pinned span {
-    display: inline-flex;
-    font-weight: 600;
-    font-size: 1em;
-}
-.pinned svg {
-    stroke-width: 2;
-    stroke: rgba(var(--c-acc1));
-    width: 1.4em;
-    height: 1.4em;
-}
-a.date {
-    display: flex;
-    gap: 10px;
-    flex-direction: row;
-    align-items: center;
-    white-space: nowrap;
-}
-a.date span:first-of-type {
-    text-transform: capitalize;
-    font-weight: 600;
-    font-size: 1.13em;
-}
-span.between {
-    height: 7px;
-    width: 7px;
-    content: '';
-    border-radius: 100%;
-    background-color: rgba(var(--c-acc1));
-}
-a.date span:last-of-type {
-    text-transform: lowercase;
-}
-span.notecount {
-    white-space: nowrap;
-}
-.interact {
-    gap: 0.8rem;
-}
-/* like */
-a.custom-like-container {
-    position: relative;
-    display: inline-flex !important;
-    cursor: pointer;
-    z-index: 0;
-}
-a.custom-like-container .like_button {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-}
-a.custom-like-container .like_button iframe {
-    width: 100%!important;
-    height: 100%!important;
-}
-a.custom-like-container .liked + .custom-like-icon {
-    color: rgba(var(--c-acc1))!important;
-}
-a.custom-like-container .liked + .custom-like-icon+.custom-like-text {
-   color: rgba(var(--c-acc1))!important;
-}
-a.custom-like-container .liked + .custom-like-icon+.custom-like-text:after {
-   content:'d';
-}
-.post-icons.info-icon,
-.post-text.info-text {
-    display: flex;
-}
-.post-icons.info-text,
-.post-text.info-icon {
-    display: none!important;
-}
-
-.info-icon {
-    font-size: 1.6em;
-}
-/* tags */
-.toggle-tags {
-    cursor:pointer;
-    transition: all 0.2s ease;
-}
-.toggle-tags.tags-always {
-    display:none;
-}
-.toggle-tags:hover {
-    color: rgba(var(--c-acc1));
-}
-
-.tags-container.tags-always {
-    display:flex;
-}
-.tags-container.tags-upon {
-    display: none;
-}
-.tags {
-    font-weight: 300;
-    margin-top: var(--gap2);
-}
-
-/* on permalink */
-.permalink-container {
-    margin-top: var(--gap3);
-}
-.permalink-date {
-    line-height: 1.6;
-    flex-wrap: wrap;
-    font-weight: 600;
-}
-.permalink-date span.dot {
-    display: inline-block;
-    content: '';
-    width: 8px;
-    height: 8px;
-    background-color: rgba(var(--c-acc1));
-    border-radius: 100%;
-}
-.permalink-reblogged {
-    flex-direction: column;
-    margin-top: var(--gap1);
-    gap: 10px;
-}
-.from {
-    gap: 8px;
-}
-.from img {
-    width: 1.7em;
-    height: 1.7em;
-    border-radius: var(--round1);
-}
-span.permalink-source {
-    margin-top: var(--gap1);
-    display: block;
-}
-/* notes */
-.notes-container {
-    margin-top: var(--gap4);
-}
-span.note-counter {
-    display: block;
-    font-weight: 600;
-}
-ol.notes {
-    display: flex;
-    gap: var(--gap2);
-    flex-direction: column;
-    margin-top: var(--gap3);
-}
-ol.notes li {
-    display: inline-block;
-    width: 100%;
-}
-a.avatar_frame {
-    display: inline-flex;
-    position: absolute;
-}
-ol.notes li span.action {
-    padding-left: 35px;
-}
-ol.notes li img.avatar {
-    width: 1.8em;
-    border-radius: var(--round1);
-}
-a.more_notes_link {
-    color: rgba(var(--c-text));
-    display: block;
-    font-weight: 500;
-}
-
-/* -------------------------------------  poll */
-.poll-post a.poll-row {
-    color: rgba(var(--c-text));
-    line-height: inherit !important;
-    font-size: var(--font-size);
-    border-radius: var(--round1);
-    padding: 8px var(--gap1);
-    font-weight: 600;
-    margin: var(--text-margin) 0;
-    border: 1px solid rgba(var(--c-border));
-    background-color: rgba(var(--c-bg2));
-    width: auto!important;
-    text-align: center;
-    min-height: auto;
-}
-.poll-post a.poll-row:hover {
-    color: rgba(var(--c-acc1))!important;
-}
-a.poll-row p {
-    margin: 0!important;
-}
-.poll-post .poll-see-results {
-    margin-top: 0;
-    margin-bottom: var(--text-margin);
-}
-/* -------------------------------------  quote */
-p.npf_quote {
-    border-left: 1px solid rgba(var(--c-border));
-    padding-left: var(--text-margin);
-}
-/* -------------------------------------  ask*/
-.ask-container {
-    border: 1px solid rgba(var(--c-border));
-    overflow: hidden;
-    border-radius: var(--round2);
-}
-.ask-user-wrap {
-    padding: var(--gap2);
-    border-bottom: 1px solid rgba(var(--c-border));
-    background-color: rgba(var(--c-bg2));
-}
-.ask-user-wrap img {
-    border-radius: var(--circle);
-    width: 3.5em;
-    height: 3.5em;
-    border: 1px solid rgba(var(--c-border));
-    background-color: rgba(var(--c-bg1));
-    padding: 0.4rem;
-}
-.ask-user-text {
-    gap: 5px;
-    flex-direction: column;
-    align-items: flex-start;
-}
-.ask-user-text span:first-child {
+b {
     font-weight: 700;
-    text-transform: lowercase;
-}
-.ask-user-text a.asker,
-.ask-user-text a.answerer {
-    color: rgba(var(--c-text));
-} 
-.ask-user-text a.asker:hover, 
-.ask-user-text a.answerer:hover {
-    color: rgba(var(--c-acc1));
-}
-.question {
-    padding: var(--text-margin) var(--text-margin);
-}
-.question p {
-    margin-right: 0!important;
-    margin-left: 0!important;
-}
-.question p:first-of-type {
-    margin-top: 0;
-}
-.question p:last-of-type {
-    margin-bottom: 0;
-}
-.question .npf_inst {
-    max-width: 100%;
-    margin: 0;
-}
-:where(.question, .replies, .rb-answer) img {
-    width: auto!important;
-    max-width: 100%;
-    border-radius: var(--photo-corners);
-}
-.replies {
-    margin-top: var(--gap2);
-}
-.rb-answer {
-    margin-top: var(--gap2);
-}
-/* -------------------------------------  chat */
-p.npf_chat span.label {
-    font-weight: 600;
-}
-p.npf_chat {
-    font-family: inherit!important;
 }
 
-/* -------------------------------------  video /audio responsiveness */
-article iframe:not(iframe.bandcamp_audio_player,.spotify_audio_player, iframe.soundcloud_audio_player, iframe.tumblr_audio_player) {
-    max-width: 100%;
-    aspect-ratio: 16/9;
-    height: auto;
-}
-iframe.soundcloud_audio_player,
-.tumblr_video_container {
-    width: 100%!important;
-    height: auto!important;
-}
-figure iframe.spotify_audio_player,
-iframe.spotify_audio_player {
-    max-height: 90px;
-    width: 100%;
-}
-article iframe[src*='soundcloud'] {
-    max-height: 130px;
-    width: 100%;
-}
-figure iframe.bandcamp_audio_player {
-    max-height: 120px;
-    width: 100%;
-}
-iframe.tumblr_audio_player {
-    max-height: 85px;
-    width: 100%;
+h2 b,
+h3 b,
+h4 b {
+    font-weight: inherit;
 }
 
-/* -----------------------------------------------------  POST TYPE: audio */
-.tmblr-full>.audio-caption {
-    display: block!important;
+small {
+    font-size: 0.9em;
 }
-figcaption.audio-caption {
-    background: rgb(var(--c-bg2));
-    border: 1px solid rgb(var(--c-border));
-    border-radius: var(--round1);
-}
-.audio-info {
-    display: flex;
-    align-items: center;
-    gap: var(--gap2);
-    padding: var(--gap2);
-}
-.tmblr-full>.audio-caption .audio-details {
-    max-width: 100%;
+
+ul,
+ol {
     padding: 0;
-    flex: auto;
+    margin: 0;
+    list-style: none;
 }
-.tmblr-full>.audio-caption .album-cover {
-    width: 80px;
-    height: 80px;
-    border-radius: var(--round1);
-    object-fit: cover;
+
+figure {
+    max-width: 100%;
 }
-.custom-audio-player-container .play-pause {
+
+hr {
+    border: 0;
+    height: var(--px1);
+    background-size: 100% 1px;
+    background-image: repeating-linear-gradient(
+        to right,
+        var(--color--border) 0 3px,
+        transparent 3px 5px
+    );
+    background-repeat: no-repeat;
+    background-position: bottom;
+}
+
+iframe#ask_form,
+iframe#submit_form {
+    margin: 0;
     display: flex;
 }
-.custom-audio-player-container .play-pause svg {
-    width: 26px;
-    height: 26px;
-    color: rgb(var(--c-text));
+
+/* -------- ROOT + BODY ------------------------------------------------- */
+
+html {
+    scrollbar-color: var(--color--accent) var(--color--bg);
+    scroll-behavior: smooth;
+    background-color: var(--color--bg);
+    font-size: 100%;
+    transition: none;
+    overflow-x: hidden;
+    position: relative;
 }
-.tmblr-full>.audio-caption .album, .tmblr-full>.audio-caption .artist {
-    font-size: 1em;
-    line-height: 1.5;
-}
-.progress-bar-container {
+
+body {
+    font-family: var(--font-family--primary);
+    font-weight: 400;
+    font-size: var(--font-size);
+    color: var(--color--text);
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+    line-height: 1;
+    min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: var(--gap2);
-    border-top: 1px solid rgb(var(--c-border));
-    padding: var(--gap2);
-}
- 
-/* Style the track (actually range input itself but it's only for chrome) */
-.progress-bar {
-    width: 100%;
-    height: 10px;
-    -webkit-appearance: none;  /* Removes the default styling in most browsers */
-    background: rgb(var(--c-bg1));
-    border-radius: var(--round2);
-    border: 1px solid rgb(var(--c-border));
 }
 
-/* Style the track for both WebKit and Mozilla browsers */
-.progress-bar::-webkit-slider-runnable-track,
-.progress-bar::-moz-range-track {
-    width: 100%;
-    height: 10px;
-    background: rgb(var(--c-bg2));
-    border-radius: var(--round2);
-    border: 1px solid rgb(var(--c-border));
+/* -------- REDUCED MOTION SUPPORT -------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition-snappy: 0s;
+        --transition-smooth: 0s;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+    
+    a,
+    button.theme-toggle,
+    button.theme-toggle * {
+        transition: none!important;
+    }
+    
+    .audio_native__disc img.audio_native__cover,
+    .audio_native__wave span,
+    .update-toggle[aria-expanded='true'] svg {
+        animation: none!important;
+    }
 }
 
-/* Style the thumb for WebKit (Chrome, Safari, etc.) */
-.progress-bar::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 14px;
-    height: 14px;
-    background: rgb(var(--c-acc1));
-    border-radius: 50%;
-    cursor: pointer;
+/* -------- REDUCED TRANSPARENCY SUPPORT --------------------------------- */
+
+@media (prefers-reduced-transparency: reduce) {
+    .lightbox__backdrop {
+        background-color: var(--color--bg);
+    }
 }
 
-/* Style the thumb for Mozilla (Firefox) */
-.progress-bar::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
-    background: rgb(var(--c-acc1));
-    border:0; /* remove weird border in firefox */
-    border-radius: 50%;
-    cursor: pointer;
+/* -------- TEXT SELECTION AND FOCUS ------------------------------------- */
+
+::selection {
+    background-color: var(--color--accent);
+    color: var(--color--text);
 }
-.time-display {
+
+:where(a, select, textarea, button):focus-visible {
+    outline: var(--px3) solid;
+    outline-offset: var(--px2);
+    transition: 0s;
+    border-radius: 0.3125rem;
+}
+
+:where(select, textarea, button):focus-visible {
+    outline-color: var(--color--text);
+}
+
+a:focus-visible {
+    outline-color: var(--color--accent);
+    text-decoration: none!important;
+}
+
+a.poll__choice:focus-visible,
+button.photoset__trigger:focus-visible {
+    outline: 0;
+}
+
+a.poll__choice:focus-visible:after,
+button.photoset__trigger:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 var(--px3) var(--color--accent);
+    pointer-events: none;
+    border-radius: inherit;
+} 
+
+/* -------- SCREEN READER-ONLY ------------------------------------------- */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* -------- GLOBAL LINK STATES AND TRANSITIONS --------------------------- */
+
+a {
+    color: var(--color--text);
+    text-decoration: none;
+    text-decoration-skip-ink: auto;
+    overflow-wrap: anywhere;
+    transition: var(--transition-snappy);
+    transition-property: 
+        color,
+        background-color,
+        border-color,
+        opacity,
+        visibility;
+
+    &:hover {
+        color: var(--color--accent);
+    }
+}
+
+form,
+input,
+button,
+svg {
+    transition: var(--transition-snappy);
+    transition-property:
+        color,
+        background-color,
+        border-color,
+        rotate,
+        translate,
+        transform;
+}
+
+/* -------- SVG ---------------------------------------------------------- */
+
+svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     flex-shrink: 0;
 }
-/* -------------------------------------  link */
-div.npf-link-block {
-    align-items: flex-start;
-    border: 1px solid rgba(var(--c-border));
-    background-color: rgba(var(--c-bg2));
-    border-radius: var(--round2);
-    display: flex;
-    justify-content: center;
-    margin: var(--gap2) 0;
-    overflow: hidden;
-    flex-direction: column;
-}
-div.npf-link-block .poster {
-    -ms-flex-align: center;
-    align-items: center;
-    background-position: 50%;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-clip: content-box;
-    border-bottom: 1px solid rgba(var(--c-bg1));
-    display: -ms-flexbox;
-    display: flex;
-    height: 250px;
-    -ms-flex-pack: center;
-    justify-content: center;
-    position: relative;
-}
-div.npf-link-block .title {
-    font-size: 1.5em;
-    line-height: var(--line-height);
-    max-height: 136px;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-    text-overflow: ellipsis;
-    font-weight: 500;
-    padding: var(--gap2) var(--gap2) 0;
-}
-div.npf-link-block .poster .title {
-    color: #fff;
-    font-weight: 400;
-    padding: var(--gap3);
-    position: absolute;
-    text-align: center;
-}
-div.npf-link-block .bottom {
-    color: inherit;
-    line-height: var(--line-height);
-    padding: var(--gap2);
-}
-div.npf-link-block .bottom .description {
-    color: inherit;
-    font-size: inherit;
-    line-height: inherit;
-    margin: 0;
-    max-height: 80px;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-    text-overflow: ellipsis;
-}
-div.npf-link-block .bottom .site-name {
-    color: rgba(var(--c-link));
-    font-size: inherit;
-    font-weight: 400;
-    line-height: var(--line-height);
-    margin-top: 10px;
-    opacity: 1;
-    text-transform: uppercase;
+
+[data-lucide] {
+    display: inline-flex;
+    line-height: 1;
+    aspect-ratio: 1/1;
 }
 
-/* -------------------------------------  corners */
-.top-corner {
-    position: fixed;
-    top: var(--gap2);
-{block:ifNotHideTumblrControls}
-    top: 50px;
-{/block:ifNotHideTumblrControls}
-    right: var(--gap2);
-    flex-direction: column;
-    z-index: 99;
-    align-items: flex-end;
-}
-button.controls {
-{block:ifNotHideTumblrControls}
-    display:none;
-{/block:ifNotHideTumblrControls}
-}
-/* tumblr controls */
-iframe.tmblr-iframe, .tmblr-iframe {
-    z-index: 99!important;
-{block:ifHideTumblrControls}
+/* -------- TOOLTIPS ----------------------------------------------------- */
+
+.custom-tooltip {
+    display: block;
+    max-width: 280px;
     opacity: 0;
     visibility: hidden;
-    top: 13px;
-    right: 50px!important;
-{/block:ifHideTumblrControls}
-    transform: scale(0.8);
-    transform-origin: 100% 0;
-    transition: all 0.3s ease;
+    left: -9999px;
+    top: 0;
+    position: fixed;
+    pointer-events: none;
+    z-index: 999999;
+    line-height: 1;
+    font-weight: 500;
+    white-space: normal;
+    font-size: var(--font-size);
+    color: var(--color--text);
+    background-color: var(--color--bg);
+    padding: var(--px10);
+    border: var(--px1) solid var(--color--accent);
+    border-radius: var(--radius-sm);
+    transition:
+        opacity var(--transition-snappy),
+        visibility var(--transition-snappy),
+        transform var(--transition-snappy);
 }
-.tmblr-iframe.active {
+
+.custom-tooltip.is-active {
     opacity: 1;
     visibility: visible;
 }
-.line-container {
-    padding: 7px 0px 7px 8px;
-    display: inline-block;
-}
-.line-controls {
-    background-color: rgba(var(--c-text));
-    width: 13px;
-    height: 1px;
-    position: relative;
-    transition: all .3s;
-}
-.line-controls:before, .line-controls:after {
-    content: '';
-    background-color: rgba(var(--c-text));
-    width: 21px;
-    height: 1px;
-    position: absolute;
-    right: 0;
-    -webkit-transform-origin: center center;
-    transition: all .3s;
-}
-.line-controls:before {
-    width: 17px;
-    background-color: rgba(var(--c-text));
-    top: -5px;
-}
-.line-controls:after {
-    background-color: rgba(var(--c-text));
-    top: 5px;
-}
-.active.line-container .line-controls {
-    background: none;
-}
-.active.line-container .line-controls:before {
-    top: 0;
-    transform: rotate3d(0,0,1,-45deg);
-    width: 17px;
-    height: 1px;
-}
-.active.line-container .line-controls:after {
-    top: 0;
-    transform: rotate3d(0,0,1,45deg);
-    width: 17px;
-    height: 1px;
-}
-/* theme-toggle */
-button.theme-toggle {
-    cursor: pointer;
-}
-button.theme-toggle:hover span.toggle {
-    border: 1px solid rgba(var(--c-acc1));
-}
-span.toggle {
-    background-color: rgba(var(--c-bg2));
-    border: 1px solid rgba(var(--c-border));
-    border-radius: 50px;
-    display: inline-block;
-    position: relative;
-    width: 18px;
-    height: 32px;
-}
-span.toggle::after {
-    background: rgba(var(--c-acc1));
-    border-radius: 50%;
-    content: '';
-    display: inline-block;
-    position: absolute;
-    left: 2px;
-    top: 2px;
-    transition: all ease-in-out 0.2s!important;
-    width: 12px;
-    height: 12px;
-    transform: var(--mode-transform);
-}
-span.toggle:active::after {
-    transition: all ease-in-out 0.2s!important;
-    height: calc(100% - 4px);
-    border-radius: 12px;
-    transform: var(--active-blob)!important;
+
+.custom-tooltip.nowrap-tooltip {
+    white-space: nowrap;
+    max-width: none !important;
 }
 
-/* update tab */
-.update-tab {
-    z-index: 9;
+@media (max-width: 27rem) {
+    .custom-tooltip {
+        display: none;
+    }
+}
+
+/* -------- GLOBAL CONTENT LINKS ----------------------------------------- */
+
+.update-inner a,
+#sidebar-description a,
+.permalink__from a,
+section.post-content :where(p, ul, ol, blockquote, h2, h3, h4) a {
+    color: var(--color--text-alt);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+    text-decoration-thickness: 0.0625em;
+    text-decoration-color: var(--color--accent);
+    &:hover {
+        color: var(--color--text);
+    }
+}
+
+/* -------- LAYOUT ------------------------------------------------------- */
+
+main {
+    display: flex;
     flex-direction: column;
-    left: var(--gap1);
-    top: var(--gap1);
-    position: fixed;
-    align-items: flex-start;
-}
-.update-tab.hidden {
-    display:none!important;
+    gap: var(--space-xxxl) var(--layout--gap);
+    flex: 1;
+    width: 100%;
+    max-width: var(--layout--max);
+    padding-block: var(--page-pad-y) 0;
+    padding-inline: var(--page-pad-x);
+    transition: margin-inline var(--transition-smooth);
 }
 
-button.tab-toggle {
-    font-size: 1.6em;
-    border: 1px solid rgba(var(--c-border));
-    border-radius: var(--circle);
-    padding: 0.4rem;
-    background-color: rgba(var(--c-bg2));
+/* -------- PAGE FOOTER -------------------------------------------------- */
+
+footer.page-bottom {
+    width: 100%;
+    margin-inline: auto;
+    margin-block-start: var(--space-xxl);
+    font-family: var(--font-family--mono);
+    background-size: 100% 1px;
+    background-image: repeating-linear-gradient(
+        to right,
+        var(--color--border) 0 3px,
+        transparent 3px 5px
+    );
+    background-repeat: no-repeat;
+    background-position: top;
 }
-button.tab-toggle span {
-    display: none;
+
+.page-bottom__inner {
+    margin-inline: auto;
+    padding-inline: var(--page-pad-x);
+    padding-block: var(--space-xl);
+    font-family: var(--font-family--mono);
+    width: 100%;
+    max-width: var(--layout--max);
+    text-align: center;
 }
-.tab-icon.active {
-    display:flex!important;
+
+footer.page-bottom a {
+    text-decoration: underline;
 }
-.updates-container {
-    display: none;
-    width: 250px;
-    background-color: rgba(var(--c-bg2));
-    color: var(--c-text);
-    padding: var(--gap2);
-    line-height: var(--line-height);
-    border-radius: var(--round1);
-    overflow: hidden;
-    border: 1px solid rgba(var(--c-border));
+
+/* -------- PAGINATION --------------------------------------------------- */
+
+nav.pagination {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+    justify-content: space-evenly;
+    margin-block: var(--post--article-margin) 0;
+    align-items: center;
+    font-family: var(--font-family--mono);
 }
-.updates-inner {
-    max-height: 210px;
-    overflow-y: auto;
-    padding-right: var(--gap1);
-    scrollbar-color: rgba(var(--c-acc1)) rgba(var(--c-bg2));
+
+nav.pagination a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
 }
-.updates-inner::-webkit-scrollbar {
-    width: 4px;
-    background-color: rgba(var(--c-bg2));
+
+nav.pagination a:not([href]) {
+    pointer-events: none;
+    cursor: default;
 }
-.updates-inner::-webkit-scrollbar-thumb {
-    background: rgba(var(--c-acc1));
-    border: 2px solid rgba(var(--c-acc1));
-    border-radius: 10px;
+
+nav.pagination a:not([href]) svg {
+    opacity: 0.35;
 }
-.updates-inner::-webkit-scrollbar-track {
-    background-color: rgba(var(--c-bg2));
+
+span.pagination__label {
+    color: var(--color--text);
 }
-.update-title {
-    font-size: 1.1em;
-    font-weight: 700;
-    margin-bottom: var(--gap1);
+
+span.pagination__icon {
+    background-color: var(--color--bg-alt);
+    border-radius: var(--radius-md);
+    padding: var(--px8);
+    border: var(--px1) solid var(--color--border);
+}
+
+span.pagination__icon svg {
+    width: calc(var(--icon-size) - var(--px2));
+    height: calc(var(--icon-size) - var(--px2));
+}
+
+nav.pagination a:hover span.pagination__icon {
+    color: var(--color--accent);
+}
+
+/* -------- SIDEBAR ------------------------------------------------------ */
+
+/* ---------- SIDEBAR IMAGE */
+
+.sidebar-image {
+    width: var(--sidebar-image-size);
+    height: var(--sidebar-image-size);
+    display: inline-flex;
+    margin-block-end: var(--space-md);
+}
+
+.sidebar-image img {
+    width: var(--sidebar-image-size);
+    height: var(--sidebar-image-size);
+    border-radius: inherit;
+    aspect-ratio: inherit;
+    overflow-clip-margin: inherit;
+    object-fit: cover;
+}
+
+html.sb-img--rounded .sidebar-image {
+    border-radius: 0.375rem;
+}
+
+html.sb-img--circle .sidebar-image {
+    border-radius: 100%;
+}
+
+html.sb-img--capsule .sidebar-image {
+    height: auto !important;
+    border-radius: 9999px;
+    aspect-ratio: 2 / 3;
+    overflow-clip-margin: unset;
+}
+
+html.sb-img--capsule .sidebar-image img,
+html.sb-img--capsule.deco-border .sidebar-image img {
+    height: auto !important;
+}
+
+html.sb-img--blob1 .sidebar-image,
+html.sb-img--blob1 .sidebar-image img {
+    -webkit-clip-path: url(#blob1);
+    clip-path: url('#blob1');
+}
+
+html.sb-img--blob2 .sidebar-image,
+html.sb-img--blob2 .sidebar-image img {
+    -webkit-clip-path: url(#blob2);
+    clip-path: url('#blob2');
+}
+
+.sidebar-image__light,
+html[data-theme='dark'] .sidebar-image__dark {
     display: block;
 }
-.activity {
+
+.sidebar-image__dark,
+html[data-theme='dark'] .sidebar-image__light {
+    display: none;
+}
+
+html.deco-border .sidebar-image {
+    padding: var(--px6);
+    width: calc(var(--sidebar-image-size) + var(--px6) * 2);
+    height: calc(var(--sidebar-image-size) + var(--px6) * 2);
+    background-color: var(--color--accent);
+}
+
+/* ---------- TITLE */
+
+h1#sidebar-title {
+    line-height: 1.3;
+    font-size: calc(var(--font-size) + var(--px4));
+    font-weight: 700;
+    margin-block-end: var(--px4);
+}
+
+/* ---------- DESCRIPTION */
+
+#sidebar-description {
+    line-height: 1.5;
+    color: var(--color--text);
+}
+
+.dots {
+    display: inline-flex;
+    gap: var(--px6);
+    margin-block: var(--space-md);
+}
+
+.dots span {
+    border-radius: 100%;
+    width: var(--ball);
+    height: var(--ball);
+}
+
+.dots span:nth-child(1) {
+    background-color: color-mix(
+        in srgb,
+        var(--color--accent) 40%,
+        var(--color--bg) 60%
+    );
+}
+
+.dots span:nth-child(2) {
+    background-color: color-mix(
+        in srgb,
+        var(--color--accent) 70%,
+        var(--color--bg) 30%
+    );
+}
+
+.dots span:nth-child(3) {
+    background-color: var(--color--accent);
+}
+
+/* ---------- SEARCH */
+
+html.has--search form.search-form {
     display: flex;
-    gap: var(--gap1);
-    margin: 0.8rem 0;
-}
-.activity:last-child {
-    margin-bottom:0;
-}
-.update-text+.activity {
-    margin-top: var(--gap1);
-    padding-top: var(--gap1);
-    border-top: 1px solid rgba(var(--c-border));
-}
-span.act-icon {
-    font-size: 1.5em;
 }
 
-.scroll-to-top {
-    position: fixed;
-    bottom: var(--gap2);
-    right: var(--gap2);
+form.search-form {
+    margin-block-end: var(--space-lg);
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--color--text);
+    border-radius: var(--radius-sm);
+    border: var(--px1) solid var(--color--border);
+    overflow: hidden;
 }
-.scroll-to-top span {
-    cursor: pointer;
-    font-size: 1.6em;
-    border: 1px solid rgba(var(--c-border));
-    border-radius: var(--circle);
-    padding: 0.4rem;
-    background-color: rgba(var(--c-bg2));
-}
-/* ------------------------------------------------- responsive */
 
-.mobile {
-    display:none;
+input.search-input {
+    width: 100%;
+    color: var(--color--text);
+    padding-inline: var(--space-xs);
 }
-.mobile-toggle{
-    position:fixed;
-    top: var(--gap1);
-    left: var(--gap1);
-}
-{block:ifCenterPostColumn}
-@media only screen and (max-width: 1100px ) {
-    .right main {
-        margin-left: 0;
-    }
-    .left main {
-        margin-right: 0;
-    }
-}
-{/block:ifCenterPostColumn}
 
-@media only screen and (max-width: calc({select:Post width} + 400px ) ) {
-    :root {
-        --sb-width: var(--post-width);
-    }
-    .left main,.right main {
-        grid-template-areas: "sb" "post";
-    }
+input.search-input::placeholder {
+    color: var(--color--text);
+}
 
-    .left nav.menu ul, .right nav.menu ul {
-        margin: 0;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: flex-end;
-        gap: var(--gap1);
+input[type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+button.search-submit {
+    color: var(--color--accent);
+    border-inline-start: var(--px1) solid var(--color--border);
+    background-color: var(--color--bg-alt);
+    height: calc(var(--icon-size) + var(--px8) * 2);
+    aspect-ratio: 1/1;
+    box-sizing: initial;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button.search-submit svg {
+    width: calc(var(--icon-size) - var(--px1));
+    height: calc(var(--icon-size) - var(--px1));
+}
+
+form.search-form:has(input.search-input:focus) {
+    background-color: var(--color--bg-alt);
+    border-color: var(--color--accent);
+}
+
+form.search-form:has(input.search-input:focus) button.search-submit {
+    border-color: var(--color--accent);
+    color: var(--color--text);
+}
+
+button.search-submit:focus-visible {
+    background-color: var(--color--accent);
+    color: var(--color--bg);
+    outline: 0;
+    transition: 0s;
+    outline-offset:0;
+}
+
+/* ---------- NAVIGATION */
+
+nav.links-main {
+    margin-block: var(--px6) var(--space-lg);
+    position: relative;
+}
+
+nav.links-main ul,
+ul.feat {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space-xs) - var(--px2)) var(--space-xs);
+}
+
+/* FEATURED TAGS */
+
+nav.featured-tags,
+nav.featured-tags li {
+    display: none;
+}
+
+html.featured-tags--outside
+    nav.links-main li.featured-tag--inline:has(a[href*="/tagged/"]) {
+    display: none;
+}
+
+html.featured-tags--outside nav.featured-tags {
+    display: block;
+}
+
+html.featured-tags--outside
+    nav.featured-tags li:has(a[href*="/tagged/"]) {
+    display: inline-flex;
+}
+
+ul.feat [aria-current="page"] span.tagname {
+    text-decoration: underline;
+    color: var(--color--text-alt);
+}
+
+.featured-tag-link span.total {
+    color: var(--color--text-alt);
+    font-family: var(--font-family--mono);
+    font-weight: 500;
+    margin-inline-start: var(--px2);
+    display: none;
+}
+
+html.featured-tags--inline .featured-tag-link span.total,
+html.featured-tags--outside .featured-tag-link span.total {
+    display: inline;
+}
+
+/* -------- COLUMN CONTENT ---------------------------------------------- */
+
+/* -------- ARTICLE */
+
+article.entry:not(:first-of-type) {
+    margin-block-start: var(--post--article-margin);
+}
+
+/* -------- TAGS + POST-CONTENT WRAPPER */
+
+.article-card {
+    overflow: hidden;
+}
+
+/* -------- POST CONTENT */
+
+section.content-column {
+    width: 100%;
+    max-width: var(--layout--post-column);
+}
+
+/* -------- LINE-HEIGHT */
+
+.post_body,
+.post_block__ask {
+    line-height: var(--line-height--text);
+}
+
+.post_body :where(h1, h2, h3, h4),
+.post_block__ask :where(h1, h2, h3, h4) {
+    line-height: var(--line-height--heading);
+}
+
+/* -------- MARGIN FLOW -------------------------------------------------- */
+
+:is(.post_body) > * {
+    margin-block-end: var(--post--flow);
+}
+
+:is(.post_body) hr {
+    margin-block: calc(var(--space-md) * 2);
+}
+
+:is(.post_block__ask) > * {
+    margin-block: var(--post--flow);
+    
+    &:first-child {
+        margin-block-start: var(--post--margin);
     }
-    .left nav.menu ul {
-        justify-content: flex-end;
+    &:last-child {
+        margin-block-end: var(--post--margin);
     }
-    .right nav.menu ul {
-        justify-content: flex-start;
-    }
-    .left nav.menu ul li a, .right nav.menu ul li a {
-        color: var(--c-text);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        border-right: 0;
-        padding: 0;
-        border-left:0;
+}
+
+:is(.post_block__ask):not(.is_original-answer) > * {
+    margin-inline: var(--post--margin);
+}
+
+/* -------- ARTICLE HEADER ------------------------------------------------*/
+
+header.post-header {
+    margin-block-end: calc(var(--post--flow) / 1.25);
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: nowrap;
+}
+
+.submitter {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-family--mono);
+    gap: var(--px10);
+    margin-block-end: var(--space-lg);
+}
+.submitter svg {
+    color: var(--color--accent);
+}
+
+/* -------- USER HEADER CONTAINER ---------------------------------------- */
+
+.user-header {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    gap: var(--px6);
+}
+
+.user-header__avatar {
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+}
+
+.user-header img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.user-header__name {
+    font-weight: 600;
+    letter-spacing: calc(var(--px1) / 3);
+}
+
+.user-header.user-header__trail {
+    margin-block: var(--post--margin) calc(var(--post--flow) / 1.25);
+}
+
+/* -------- STANDARD */
+
+html.userheader--stand .user-header {
+    --avatar-size: calc(var(--font-size) + var(--space-xs) + var(--px2));
+}
+
+html.userheader--stand .user-header__avatar {
+    border: var(--px2) solid var(--color--border);
+    padding: var(--px2);
+    border-radius: var(--radius-full);
+}
+
+/* -------- MINIMAL */
+
+html.userheader--min .user-header {
+    --avatar-size: calc(var(--font-size) - var(--px4));
+}
+
+html.userheader--min .user-header__avatar {
+    border-radius: 100%;
+    background-color: var(--color--accent);
+    width: var(--ball);
+    height: var(--ball);
+}
+
+html.userheader--min .user-header__avatar img {
+    display: none;
+}
+
+/* -------- CAPSULE */
+
+html.userheader--capsule .user-header {
+    --avatar-size: calc(var(--font-size) + (2 * var(--px6)));
+    gap: var(--px5);
+}
+
+html.userheader--capsule .user-header__avatar {
+    border-radius: var(--radius-full);
+    border: var(--px1) solid var(--color--border);
+    background-color: var(--color--bg-alt);
+}
+
+html.userheader--capsule .user-header__name {
+    color: var(--color--text);
+    display: inline-block;
+    padding-inline: var(--px6);
+    padding-block: var(--px5);
+    border-radius: var(--radius-full);
+    border: var(--px1) solid var(--color--border);
+    background-color: var(--color--bg-alt);
+    font-weight: 500;
+}
+
+html.userheader--capsule a.user-header__name:hover {
+    border-color: var(--color--accent);
+}
+
+/* -------- ARTICLE FOOTER ------------------------------------------------*/
+
+footer.post-footer {
+    margin-block-start: var(--space-xl);
+    container-type: inline-size;
+    container-name: post-footer;
+}
+
+.permalink__source {
+    margin-block-end: var(--post--flow);
+}
+
+.post-footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+.post-footer__info {
+    display: flex;
+    align-items: center;
+    gap: var(--px10);
+    flex-wrap: wrap;
+}
+
+.pinned {
+    display: inline-flex;
+}
+
+.pinned .controls__text {
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+a.date time {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--px8);
+}
+
+a.date span.weekday {
+    text-transform: capitalize;
+    font-weight: 600;
+    font-size: calc(var(--font-size) + var(--px2));
+    color: var(--color--text);
+    letter-spacing: calc(var(--px1) / 3);
+}
+
+a.notecount {
+    display: inline-flex;
+    align-items: center;
+}
+
+.divider-ball {
+    border-radius: 100%;
+    width: var(--ball);
+    height: var(--ball);
+    background-color: var(--color--accent);
+    display: inline-block;
+}
+
+.post-info_divider {
+    height: var(--px1);
+    background-color: var(--color--border);
+    flex: 1 1 0;
+    min-width: 0;
+    margin-inline: var(--space-sm);
+}
+
+@container post-footer (max-width: 24rem) {
+    .post-footer__inner {
+        border-block-start: var(--px1) solid var(--color--border);
+        padding-block-start: var(--space-md);
     }
     
-    nav.menu ul li a.current-page::after {
-        content: '';
-        width: 100%!important;
-        height: 4px!important;
-        background-color: rgba(var(--c-acc1));
-        margin: 0.4rem 0 -0.8rem 0!important;
-        padding: 0!important;
-    }
-    nav.menu ul li a.current-page::before {
-        display:none;
+    .post-info_divider {
+        display: none;
     }
 }
 
-@media only screen and (max-width: calc({select:Post width} + 60px ) ) {
+/* -------- ARTICLE FOOTER CONTROLS */
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--px8);
+}
+
+.controls__item {
+    display: flex;
+    align-items: center;
+    transition: color var(--transition-snappy);
+}
+
+.controls__item:hover {
+    color: var(--color--accent);
+}
+
+button.controls__tag {
+    display: none;
+}
+
+.controls__icon,
+.controls__text {
+    display: none;
+    color: inherit;
+}
+
+.controls__text {
+    text-transform: lowercase;
+    transition: inherit;
+}
+
+.controls__icon-tag svg {
+    padding-block-start: var(--px1);
+}
+
+.controls__icon-reblog svg {
+    width: calc(var(--icon-size) + var(--px2));
+    height: calc(var(--icon-size) + var(--px2));
+}
+
+/* -------- TEXT CONTROLS */
+
+html.controls--text {
+    .controls__text {
+        display: block;
+    }
+}
+
+/* -------- ICON CONTROLS */
+
+html.controls--icons {
+    
+    .controls__icon {
+        display: inline-flex;
+        height: var(--icon-size);
+        width: var(--icon-size);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .reblog svg {
+        width: calc(var(--icon-size) + var(--px1));
+        height: calc(var(--icon-size) + var(--px1));
+    }
+}
+
+/* -------- LIKE BUTTON */
+
+.controls__like {
+    position: relative;
+}
+
+.controls__like .like_button {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    z-index: 1;
+}
+
+.controls__like .like_button iframe {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.controls__icon-like {
+    transform-origin: center;
+}
+
+
+/* liked state */
+.controls__like .liked + .controls__icon-like {
+    color: var(--color--accent);
+}
+
+.controls__like .liked + .controls__icon-like svg {
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.controls__like .liked + .controls__icon-like + .controls__like-text {
+    color: var(--color--accent);
+}
+
+.controls__like .liked + .controls__icon-like + .controls__like-text::after {
+    content: 'd';
+}
+
+@keyframes like-anim {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.75);
+    }
+}
+
+.controls__icon-like.is-wiggling {
+    animation: like-anim 650ms linear(
+        0,
+        0.747 6.2%,
+        0.967 11.4%,
+        0.759 16.8%,
+        -0.304 29%,
+        -0.51 34.4%,
+        -0.455 39.6%,
+        0.035 51.2%,
+        0.171 57.6%,
+        0.163 62.6%,
+        -0.017 78.2%,
+        0
+    );
+}
+
+/* -------- TAGS */
+
+html.tags-case--uppercase .tags {
+    text-transform: uppercase;
+}
+
+html.tags-case--lowercase .tags {
+    text-transform: lowercase;
+}
+
+.tags a {
+    margin-inline-end: var(--px10);
+    line-height: calc(var(--font-size) * 1.7);
+    color: var(--color--text-alt);
+
+    &:hover {
+        color: var(--color--text);
+    }
+}
+
+/* BEHIND TOGGLE */
+
+.tags {
+    margin-block-start: var(--px10);
+}
+
+html.index_page.tags--hidden  {
+      .tags-wrapper {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition-smooth);
+    }
+    button.controls__tag {
+        display: inline-flex;
+    }
+}
+
+/* TRUNCATED */
+
+html.tags--truncated .tags-wrapper {
+    .expand {
+        display: inline;
+        font-weight: 500;
+        color: var(--color--text-alt);
+    }
+
+    .expand:hover {
+        color: var(--color--accent);
+    }
+
+    .ellipsis {
+        display: inline-block !important;
+        max-width: 10ch;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        vertical-align: bottom;
+    }
+
+    .ellipsis::after {
+        content: '…';
+    }
+} 
+
+/* -------- NOTES SECTION */
+
+section#notes {
+    --notes-avatar: calc(var(--font-size) + var(--space-xs));
+    margin-block-start: var(--space-xl);
+    border: var(--px1) solid var(--color--border);
+    border-radius: 
+        var(--radius-lg) 
+        var(--radius-lg) 
+        var(--radius-sm) 
+        var(--radius-sm);
+    overflow: hidden;
+}
+
+.permalink__notes {
+    border-block-end: var(--px1) solid var(--color--border);
+    padding: var(--space-xs) var(--space-sm);
+    background-color: var(--color--bg-alt);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-weight: 600;
+}
+
+.permalink__from-wrap {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: var(--space-md);
+    gap: var(--space-sm);
+    border-bottom: var(--px1) solid var(--color--border);
+}
+
+.permalink__from {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-md);
+    line-height: var(--line-height--heading);
+}
+
+.permalink__from img {
+    width: calc(2*var(--space-md));
+    height: calc(2*var(--space-md));
+    border-radius: var(--radius-full);
+    border: var(--px2) solid var(--color--border);
+    padding: var(--px3);
+}
+
+ol.notes {
+    line-height: var(--line-height--text);
+    padding: var(--space-md);
+}
+
+ol.notes li.note {
+    margin-block: var(--space-xs);
+    position: relative;
+    
+    &:first-child {
+        margin-block-start: 0
+    }
+    
+    &:last-child {
+        margin-block-end: 0
+    }
+}
+
+ol.notes li.note a.avatar_frame {
+    width: var(--notes-avatar);
+    height: var(--notes-avatar);
+    border-radius: var(--radius-full);
+    border: var(--px2) solid var(--color--border);
+    padding: var(--px2);
+    display: inline-block;
+    margin-inline-end: var(--space-xs);
+    vertical-align: middle;
+}
+
+ol.notes li.note img.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+}
+
+ol.notes li.note blockquote {
+    background-color: var(--color--bg-alt);
+    border-inline-start: var(--px4) solid var(--color--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding-inline: var(--post--flow);
+    padding-block: calc(var(--post--flow) / 1.5);
+    margin-block-start: var(--space-sm);
+    margin-inline-start: calc(var(--notes-avatar) / 2);
+}
+
+/* More notes-link */
+a.more_notes_link {
+    color: var(--color--text);
+    display: block;
+    font-weight: 500;
+}
+
+/* -------- PHOTO(SET) STYLING ------------------------------------------- */
+
+html.photo-frame--active .post_block__photo {
+    border: var(--post--photoset-frame-width) solid var(--color--border);
+    column-rule: var(--post--photoset-spacing) solid var(--color--border);
+    row-rule: var(--post--photoset-spacing) solid var(--color--border);
+}
+
+html.photo-frame--active.photo-corners--rounded .post_block__photo {
+    border-radius: calc(
+        var(--radius--photo) + 
+        var(--post--photoset-frame-width)
+    );
+}
+
+
+.post_body img {
+    max-width: 100%;
+}
+
+.post_block__photo {
+    max-width: var(--layout--post-column);
+    border-radius: var(--radius--photo);
+    overflow: hidden;
+}
+
+.post_block__photoset {
+    display: grid;
+    gap: var(--post--photoset-spacing);
+}
+
+.post_block__photoset[data-columns='2'] {
+    grid-template-columns: 1fr 1fr;
+}
+
+.post_block__photoset[data-columns='3'] {
+    grid-template-columns:
+        calc((100% - 2 * var(--post--photoset-spacing)) / 3)
+        1fr
+        calc((100% - 2 * var(--post--photoset-spacing)) / 3);
+}
+.post_block__photoset[data-columns='6'] {
+    grid-template-columns:
+        calc((100% - 5 * var(--post--photoset-spacing)) / 6)
+        calc((100% - 5 * var(--post--photoset-spacing)) / 6)
+        1fr
+        1fr
+        calc((100% - 5 * var(--post--photoset-spacing)) / 6)
+        calc((100% - 5 * var(--post--photoset-spacing)) / 6);
+}
+
+figure.photoset__image {
+    max-width: 100%;
+    position: relative;
+    display: inline-flex;
+}
+
+button.photoset__trigger {
+    position: relative;
+    display: inline-flex;
+    width: 100%;
+    cursor: zoom-in;
+}
+
+.post_block__photoset img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+figure.post_block__inline_image {
+    display: flex;
+    width: fit-content;
+    position: relative;
+}
+figure.post_block__inline_image+figure.post_block__inline_image {
+    margin-block-start: calc(-0.5 * var(--post--flow));
+}
+figure.post_block__inline_image img {
+    height: auto;
+    max-width: 100%;
+}
+/* reaction gif attribution */
+p.photo-attribution {
+    text-align: right;
+    margin-block-start: calc(-0.75 * var(--post--flow));
+}
+p.photo-attribution a {
+    text-decoration: none;
+    font-size: calc(1em - var(--px1));
+    letter-spacing: calc(0.5 * var(--px1));
+}
+/* -------- LIGHTBOX ----------------------------------------------------- */
+
+html:has(body.lightbox-open) {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+}
+
+.lightbox {
+    --caption-max-height: 30dvh;
+
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+.lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: color-mix(
+        in srgb,
+        var(--color--bg) 95%,
+        transparent 5%
+    );
+}
+
+.lightbox__img,
+.lightbox__caption,
+.lightbox__close,
+.lightbox__prev,
+.lightbox__next {
+    pointer-events: auto;
+}
+
+.lightbox__container {
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    max-width: 86dvw;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox__figure {
+    display: flex;
+    width: fit-content;
+    max-width: 86dvw;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: 0;
+}
+
+.lightbox__img {
+    display: block;
+    max-width: 86dvw;
+    max-height: 90dvh;
+    object-fit: contain;
+}
+
+.lightbox__figure:has(.lightbox__caption:not([hidden])) .lightbox__img {
+    max-height: calc(
+        100dvh - var(--caption-max-height) - var(--space-sm)
+    );
+}
+
+.lightbox__caption {
+    position: static;
+    width: 100%;
+    max-width: 86dvw;
+    max-height: var(--caption-max-height);
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: var(--color--text);
+    font-size: var(--font-size--post-heading3);
+    line-height: var(--line-height--text);
+    text-align: center;
+    background-color: var(--color--bg-alt);
+    padding: var(--space-lg);
+    border-radius: var(--radius-sm);
+}
+
+.lightbox__prev,
+.lightbox__next {
+    position: fixed;
+    top: 50%;
+    padding: var(--px8);
+    border-radius: var(--radius-lg);
+    color: var(--color--bg);
+    background-color: var(--color--text);
+    transform: translateY(-50%);
+}
+
+.lightbox__prev:not(:disabled):hover,
+.lightbox__next:not(:disabled):hover {
+    background-color: var(--color--accent);
+}
+
+.lightbox__prev:disabled,
+.lightbox__next:disabled {
+    cursor: default;
+    opacity: 0;
+}
+
+.lightbox__prev {
+    left: var(--space-sm);
+}
+
+.lightbox__next {
+    right: var(--space-sm);
+}
+
+.lightbox__prev svg,
+.lightbox__next svg {
+    display: block;
+    width: var(--space-lg);
+    height: var(--space-lg);
+    stroke-width: 2;
+}
+
+.lightbox__close {
+    position: fixed;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    padding: var(--px8);
+    border-radius: var(--radius-sm);
+    color: var(--color--bg);
+    background-color: var(--color--text);
+}
+
+.lightbox__close:hover {
+    background-color: var(--color--accent);
+}
+
+.lightbox__close svg {
+    display: block;
+    width: var(--space-lg);
+    height: var(--space-lg);
+    stroke-width: 2;
+}
+
+/* -------- TEXT FORMATTING: LISTS ----------------------------------------*/
+
+/* -------- ORDERED LISTS */
+
+ol.post-ol {
+    list-style-type: decimal;
+    padding-inline-start: calc(var(--post--flow) * 1.25);
+}
+
+ol.post-ol li {
+    padding-inline-start: calc(var(--post--flow) / 2.5);
+    margin-block: calc(var(--post--flow) / 3);
+}
+
+ol.post-ol li::marker {
+    transition: color var(--transition-snappy);
+    color: color-mix(in srgb, var(--color--text) 60%, var(--color--bg) 40%);
+}
+
+ol.post-ol li:hover::marker {
+    color: var(--color--accent);
+}
+    
+/* -------- UNORDERED LISTS */
+
+ul.post-ul {
+    padding-inline-start: calc(var(--post--flow) * 1.65);
+    position: relative;
+}
+
+ul.post-ul li {
+    margin-block: calc(var(--post--flow) / 3);
+}
+
+ul.post-ul li::before {
+    content:'';
+    left: calc(var(--post--flow) * 0.5);
+    position: absolute;
+    transition: color var(--transition-snappy);
+    color: color-mix(in srgb, var(--color--text) 60%, var(--color--bg) 40%);
+    font-size: calc(var(--font-size) + var(--px2));
+    margin-block-start: calc(-1 * var(--px2));
+}
+
+html.ul--ndash ul.post-ul li::before {
+    content: '–';
+}
+
+html.ul--dot ul.post-ul li::before {
+    content: '\2022';
+}
+
+ul.post-ul li:hover::before {
+    color: var(--color--accent);
+}
+  
+/* -------- TEXT FORMATTING: QUIRKY PARAGRAPHS ----------------------------*/
+
+p.post-quirky {
+    line-height: var(--line-height--heading);
+    font-family: Fairwater, serif;
+    font-size: calc(var(--font-size) + var(--space-xs));
+}
+
+/* -------- TEXT FORMATTING: CHAT -----------------------------------------*/
+
+.post-chat {
+    font-family: var(--font-family--mono);
+}
+.post-chat + .post-chat {
+    margin-block-start: calc(-0.5 * var(--post--flow));
+}
+
+/* -------- TEXT FORMATTING: INDENTED BLOCKQUOTE --------------------------*/
+
+blockquote.post-indented {
+    border-inline-start: var(--px1) solid var(--color--border);
+    padding-inline-start: var(--post--flow);
+    margin-inline-start: calc(var(--post--flow) * 0.5);
+}
+
+/* -------- TEXT FORMATTING: QUOTE BLOCKQUOTE -----------------------------*/
+
+blockquote.post-quote {
+    background-color: var(--color--bg-alt);
+    border-inline-start: var(--px5) solid var(--color--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: var(--post--flow);
+}
+
+/* -------- TEXT FORMATTING: READ MORE BUTTON -----------------------------*/
+
+button.read-more {
+    display: inline-flex;
+    gap: var(--px4);
+    line-height: 1;
+    font-weight: 500;
+    white-space: nowrap;
+    align-items: center;
+    background-color: var(--color--bg-alt);
+    border: var(--px1) solid var(--color--border);
+    padding-block: var(--px8);
+    padding-inline: var(--px8) var(--px6);
+    border-radius: var(--radius-sm);
+}
+
+button.read-more svg {
+    width: calc(var(--font-size) + var(--px2));
+    height: calc(var(--font-size) + var(--px2));
+}
+
+button.read-more:hover {
+    border-color: var(--color--accent);
+}
+
+button.read-more:focus-visible {
+    border-color: var(--color--accent);
+    outline-offset: 0;
+    outline: var(--px2) solid var(--color--accent);
+}
+
+/* -------- BLOCK-TYPE: POLL ----------------------------------------------*/
+
+.poll__question-wrap {
+    margin-block-end: var(--post--flow);
+}
+
+svg.poll__chart-pie {
+    height: var(--font-size--post-heading1);
+    width: var(--font-size--post-heading1);
+    stroke-width: 2;
+    vertical-align: middle;
+    line-height: var(--line-height--heading);
+    margin-inline-end: var(--px8);
+}
+
+h2.poll__question {
+    display: inline;
+    vertical-align: middle;
+}
+
+.poll__answers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--px8);
+}
+
+a.poll__choice {
+    position: relative;
+    color: var(--color--text);
+    font-size: var(--font-size);
+    padding: var(--px10);
+    font-weight: 500;
+    background-color: var(--color--bg-alt);
+    text-align: center;
+    display: block;
+    text-wrap: pretty;
+    border: var(--px1) solid var(--color--border);
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+}
+
+a.poll__choice:first-of-type {
+    border-radius: 
+        var(--radius-md) 
+        var(--radius-md) 
+        var(--radius-sm) 
+        var(--radius-sm);
+}
+
+a.poll__choice:last-of-type {
+    border-radius: 
+        var(--radius-sm) 
+        var(--radius-sm) 
+        var(--radius-md) 
+        var(--radius-md);
+}
+
+p.poll__footer {
+    text-align: center;
+    margin-block-start: var(--post--flow);
+}
+
+a.poll__choice:hover {
+    border-color: var(--color--accent);
+}
+
+/* -------- BLOCK-TYPE: ASK POST ----------------------------------------- */
+
+.ask__wrapper {
+    overflow: hidden;
+    border: var(--px1) solid var(--color--border);
+    border-radius: var(--radius-md);
+}
+
+.ask__wrapper + .ask__wrapper {
+    margin-block-start: var(--post--margin);
+}
+
+header.ask__header {
+    --ask-avatar: calc(var(--font-size) + var(--space-md));
+    display: flex;
+    align-items: center;
+    border-block-end: var(--px1) solid var(--color--border);
+    background-color: var(--color--bg-alt);
+}
+
+.ask__avatar-wrap {
+    padding: var(--px10);
+}
+
+img.ask__avatar {
+    width: var(--ask-avatar);
+    height: var(--ask-avatar);
+    border-radius: var(--radius-sm);
+}
+
+.ask__meta {
+    padding: var(--space-xs);
+    display: flex;
+    gap: var(--px6);
+    flex-direction: column;
+    align-items: flex-start;
+    border-left: var(--px1) solid var(--color--border);
+}
+
+.ask__username {
+    font-weight: 700;
+}
+
+.post_block__ask:not(.is_original-answer) {
+    overflow: hidden;
+}
+
+/* -------- BLOCK-TYPE: VIDEO ---------------------------------------------*/
+
+.post_block__video {
+    display: flex;
+    overflow: hidden;
+    border-radius: var(--radius--photo);
+}
+
+.post_block__video video {
+    display: flex;
+    max-width: 100%;
+    width: 100%;
+}
+
+/* -------- BLOCK-TYPE: NATIVE AUDIO --------------------------------------*/
+
+* + figure.post_block__audio {
+    margin-block-start: var(--post--margin);
+}
+
+figcaption.audio_native {
+    --disc-size: 4rem;
+}
+
+.audio_native__header {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+    padding: var(--space-sm);
+    border-radius: var(--radius-md) var(--radius-md) var(--radius-sm) var(--radius-sm);
+    background-color: var(--color--bg-alt);
+    border: var(--px1) solid var(--color--border);
+}
+
+.audio_native__disc {
+    position: relative;
+    border-radius: 100%;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color--border);
+    width: var(--disc-size);
+    aspect-ratio: 1/1;
+}
+
+
+.audio_native__disc img.audio_native__cover {
+    aspect-ratio: 1/1;
+    width: var(--disc-size);
+    height: auto;
+    object-fit: cover;
+    animation: audio-spin 11s linear infinite paused;
+    border-radius: 100%;
+    background-color: var(--color--bg);
+}
+
+.audio_native__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.audio_native__wave {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: var(--px2);
+    height: calc(var(--disc-size) / 2);
+    width: calc(var(--disc-size) / 2);
+    background-color: var(--color--text);
+    border-radius: 100%;
+    justify-content: center;
+    padding: var(--px4);
+}
+
+.audio_native__wave span {
+    display: block;
+    width: var(--px2);
+    background-color: var(--color--bg);
+    border-radius: var(--radius-full);
+    animation: audio-wave 1.2s ease-in-out infinite paused;
+}
+
+.audio_native__wave span:nth-child(1) {
+    animation-duration: 0.8s;
+    height: 40%;
+}
+
+.audio_native__wave span:nth-child(2) {
+    animation-duration: 1.1s;
+    height: 70%;
+}
+
+.audio_native__wave span:nth-child(3) {
+    animation-duration: 1.3s;
+    height: 100%;
+}
+
+.audio_native__wave span:nth-child(4) {
+    animation-duration: 0.9s;
+    height: 60%;
+}
+
+.audio_native__wave span:nth-child(5) {
+    animation-duration: 1s;
+    height: 50%;
+}
+
+@keyframes audio-wave {
+    0%,
+    100% {
+        transform: scaleY(0.4);
+    }
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes audio-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.is-playing .audio_native__disc img.audio_native__cover {
+    animation-play-state: running;
+}
+
+.is-playing .audio_native__wave span {
+    animation-play-state: running;
+}
+
+.audio_native__details {
+    flex: 1;
+    line-height: var(--line-height--text);
+    overflow: auto;
+    scrollbar-color: var(--color--accent) var(--color--bg-alt);
+}
+
+span.audio_native__details:empty {
+    display: none;
+}
+
+.audio_native__title,
+.audio_native__artist,
+.audio_native__album {
+    display: block;
+}
+
+.audio_native__title {
+    font-weight: 700;
+    font-size: calc(var(--font-size) + var(--px2));
+}
+
+.audio_native__controls {
+    display: flex;
+    gap: var(--px6);
+    margin-block-start: var(--px8);
+    width: 100%;
+    align-items: center;
+    padding-block: var(--px10);
+    padding-inline: var(--px8) var(--space-sm);
+    border-radius: 
+        var(--radius-sm) 
+        var(--radius-sm) 
+        var(--radius-md) 
+        var(--radius-md);
+    background-color: var(--color--bg-alt);
+    border: var(--px1) solid var(--color--border);
+}
+
+button.audio_native__play {
+    display: flex;
+    align-items: center;
+    padding: var(--px4) var(--px8);
+}
+
+button.audio_native__play svg.play,
+button.audio_native__play svg.pause {
+    fill: currentColor;
+    width: calc(var(--font-size) + var(--px2));
+    height: calc(var(--font-size) + var(--px2));
+}
+
+.audio_native__progress {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.audio_native__range {
+    margin: 0;
+    width: 100%;
+    height: var(--px8);
+    appearance: none;
+    -webkit-appearance: none;
+    background: linear-gradient(
+        var(--color--accent),
+        var(--color--accent))
+        no-repeat var(--color--bg);
+    background-size: 0% 100%;
+    border-radius: var(--radius-sm);
+    border: var(--px1) solid var(--color--border);
+}
+
+.audio_native__range:focus-visible {
+    outline: var(--px3) solid var(--color--text);
+}
+
+.audio_native__range::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1em;
+    height: 1em;
+    background-color: var(--color--text);
+    border: 0;
+    border-radius: 100%;
+    cursor: grab;
+}
+.audio_native__range:active::-webkit-slider-thumb {
+    cursor: grabbing;
+}
+
+.audio_native__range::-moz-range-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.2em;
+    height: 1.2em;
+    background-color: var(--color--text);
+    border: 0;
+    border-radius: 100%;
+    cursor: grab;
+}
+
+.audio_native__range:active::-moz-range-thumb {
+    cursor: grabbing;
+}
+
+.audio_native__time {
+    flex-shrink: 0;
+    font-family: var(--font-family--mono);
+    font-weight: 600;
+}
+
+/* -------- BLOCK-TYPE: LINK ----------------------------------------------*/
+
+a.link__container {
+    overflow: hidden;
+    display: block;
+    background-color: var(--color--bg-alt);
+    border-radius: var(--radius-md);
+    border: var(--px1) solid var(--color--border); 
+}
+
+a.link__container:hover {
+    border-color: var(--color--accent);
+    color: var(--color--text);
+    
+    & .link__body {
+        color: var(--color--text);
+    }
+}
+
+.link__poster {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    line-height: 1;
+    padding: var(--space-md);
+    align-items: stretch;
+    gap: var(--space-md);
+    background-image: none !important;
+    position: relative;
+}
+
+svg.link__arrow {
+    z-index: 2;
+    margin-inline-start: auto;
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+}
+
+span.link__title {
+    line-height: var(--line-height--heading);
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+    font-size: var(--font-size--post-heading3);
+    transition: color var(--transition-snappy);
+    margin-inline-end: var(--space-lg);
+}
+
+.link__host-container {
+    display: inline-flex;
+    gap: var(--px6);
+    font-family: var(--font-family--mono);
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: var(--px1);
+    font-size: calc(var(--font-size) - var(--px1));
+    width: fit-content;
+}
+
+svg.link__host-icon {
+    width: calc(var(--font-size) + var(--px4));
+    height: calc(var(--font-size) + var(--px4));
+    stroke-width: 2;
+    color: var(--color--accent);
+}
+
+.link__body {
+    color: color-mix(
+        in srgb,
+        var(--color--text) 60%,
+        var(--color--bg-alt) 40%
+    );
+    background-image: repeating-linear-gradient(
+        to left,
+        var(--color--border) 0 3px,
+        transparent 3px 5px
+    );
+    background-position: top;
+    background-repeat: no-repeat;
+    background-size: auto var(--px1);
+    padding: var(--space-sm);
+}
+
+
+.link__description {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+}
+/* -------- TAG/SEARCH PAGES ----------------------------------------------*/
+
+.archive-summary {
+    font-family: var(--font-family--mono);
+    line-height: var(--line-height--text);
+    padding-block-end: var(--space-md);
+    margin-block-end: var(--space-xxxl);
+    border-bottom: var(--px1) solid var(--color--border);
+}
+
+.archive-summary span + span::before {
+    content: '•';
+    margin-inline: var(--space-xs);
+}
+
+.archive-summary span.search_query,
+.archive-summary span.tag {
+    font-style: italic;
+}
+
+
+/* -------- CORNER CONTROLS  ----------------------------------------------*/
+
+.corner-controls {
+    --corner-control-size: calc(var(--icon-size) + var(--space-xs));
+    z-index: 3;
+    position: fixed;
+    right: var(--space-sm);
+    top: var(--space-sm);
+    display: inline-flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: var(--px8);
+}
+
+.corner-controls__item {
+    width: var(--corner-control-size);
+    height: var(--corner-control-size);
+    color: var(--color--text);
+    position: relative;
+    display: inline-flex;
+    background-color: var(--color--bg-alt);
+    border: var(--px1) solid var(--color--border);
+    border-radius: var(--radius-sm);
+    justify-content: center;
+    align-items: center;
+}
+
+
+iframe.tmblr-iframe:not(.tmblr-iframe--gdpr-banner) {
+    opacity: 0;
+    visibility: hidden;
+    top: var(--px8);
+    right: 3.5rem;
+    z-index: 30;
+}
+
+button.tumblr-controls {
+    display: none;
+}
+
+button.tumblr-controls.pressed svg {
+    rotate: 180deg;
+}
+
+/* -------- THEME TOGGLE */
+
+html.no-transition :not(button.theme-toggle *)::before,
+html.no-transition :not(button.theme-toggle *)::after,
+html.no-transition :not(button.theme-toggle *)::marker,
+html.no-transition :not(button.theme-toggle *) {
+    transition: none;
+}
+
+button.theme-toggle [data-lucide] {
+    position: absolute;
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: transform 700ms
+        linear(0, 0.994 37.6%, 0.802 50.4%, 0.998 65.6%, 0.938 73.2%, 1);
+    opacity: 0;
+    transform: rotate(-180deg) scale(0.5);
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+html[data-theme-mode='light'] .theme-light {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+html[data-theme-mode='system'] .theme-system {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+html[data-theme-mode='dark'] .theme-dark {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* -------- SCROLL TO TOP */
+
+button.scroll-to-top {
+    position: fixed;
+    bottom: var(--space-sm);
+    right: var(--space-sm);
+}
+
+button.scroll-to-top:hover {
+    color: var(--color--accent);
+}
+
+button.scroll-to-top:not(.visible) {
+    pointer-events: none;
+    color: color-mix(in srgb, var(--color--text) 60%, var(--color--bg) 40%);
+}
+
+/* -------- UPDATE TAB */
+
+html.update--none .update-wrapper,
+html.update--none .update-sidebar,
+html.update--corner .update-sidebar,
+html.update--sidebar .update-sidebar {
+    display: none;
+}
+
+@keyframes update-bell-ring {
+    0% {
+        transform: rotate(0deg);
+    }
+        
+    100% {
+        transform: rotate(18deg);
+    }
+}
+
+.update-toggle[aria-expanded='true'] svg {
+    transform-origin: 50% 50%;
+    animation: update-bell-ring 900ms linear(
+        0,
+        0.987 7%,
+        -0.891 21%,
+        0.718 35%,
+        -0.503 49%,
+        0.286 62.6%,
+        -0.114 76%,
+        0.016 87.8%,
+        0
+    );
+}
+
+.update-content {
+    overflow: hidden;
+    background-color: var(--color--bg-alt);
+    border: var(--px1) solid var(--color--border);
+    border-radius: var(--radius-sm);
+    position: fixed;
+    inset-inline-end: calc(
+        var(--space-md) + 
+        var(--corner-control-size) + 
+        var(--px8));
+    inset-inline-start: var(--page-pad-x);
+    inset-block-start: var(--space-sm);
+}
+
+.update-wrapper .update-inner {
+    scrollbar-color: var(--color--border) var(--color--bg-alt);
+    scrollbar-width: thin;
+    padding: var(--space-md);
+    overflow-y: auto;
+    max-height: calc(100dvh - var(--space-md) * 2);
+}
+
+.update-inner {
+    line-height: 1.4;
+}
+
+.status {
+    display: flex;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-xs);
+}
+
+.status [data-lucide] {
+    color: var(--color--accent);
+}
+
+.status:hover [data-lucide] {
+    color: var(--color--text-alt);
+}
+
+.update-inner hr {
+    margin-block: var(--space-md);
+}
+
+.update-inner > hr:first-child,
+.update-inner > hr:last-child {
+    display: none;
+}
+
+html.layout--left .update-sidebar hr {
+    margin-inline-start: auto;
+}
+
+html.layout--left .update-sidebar .status {
+    flex-direction: row-reverse;
+}
+
+.update-sidebar hr {
+    width: calc(var(--layout--sidebar-width) / 4);
+    margin-block: var(--space-xl) var(--space-md);
+}
+
+.update-sidebar  .update-text {
+    margin-block-end: var(--space-md);
+}
+
+/* -------- LAYOUT: < THAN POST WIDTH ------------------------------------ */
+
+@media (min-width: calc(5rem + {select:Post Width})) {
     :root {
-        --post-width: 85vw;
-        --sb-width: 85vw;
+        --layout--sidebar-width: {select:Sidebar Width};
+        --layout--post-column: {select:Post Width};
+        --layout--max: calc(
+            var(--layout--post-column) +
+            var(--page-pad-x) * 2);
     }
-    main {
-        width: 100vw;
-    }
-    .mobile {
-        display:block;
-    }
-    .desktop {
-        display: none!important; 
-    }
-}
-/* mobile */
-@media only screen and (max-width: 430px ) {
-    button.controls, 
-    .iframe-controls--phone-mobile {
-        display: none!important; 
-    }
-}
-{CustomCSS}
-</style>    
 
+    html.photo-frame--active:root {
+        --layout--post-column: calc(
+            {select:Post Width} +
+            var(--post--photoset-frame-width) +
+            var(--post--photoset-frame-width)
+        );
+    }
+
+    iframe.tmblr-iframe.pressed {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .corner-controls__item:not(.scroll-to-top) {
+        background-color: transparent;
+        border-color: transparent;
+    }
+    
+    a.view-dashboard {
+        display: none;
+    }
+    
+    button.tumblr-controls {
+        display: inline-flex;
+    }
+
+    .update-content {
+        width: calc(10rem + (9 * var(--font-size)));
+        inset-inline-start: auto;
+    }
+    
+    .update-wrapper .update-inner {
+        height: 15rem;
+    }
+}
+
+/* -------- LAYOUT: DESKTOP (SIDEBAR BESIDE POSTS) ----------------------- */
+
+@media (min-width: calc(7rem + {select:Post Width} + {select:Sidebar Width} + {select:Layout Gap})) {
+    :root {
+        --layout--gap: {select:Layout Gap};
+        --layout--max: calc(
+            var(--layout--post-column) +
+            var(--layout--gap) +
+            var(--layout--sidebar-width) +
+            var(--page-pad-x) * 2
+        );
+    }
+    
+    html {
+        scrollbar-gutter: stable;
+    }
+
+    aside.sidebar-container {
+        flex: 0 0 var(--layout--sidebar-width);
+    }
+
+    .sidebar-content {
+        position: sticky;
+        top: 
+        var(--page-pad-y);
+    }
+
+    nav.links-main ul {
+        gap: 0;
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+    
+    nav.links-main a {
+        display: inline-block;
+        margin-block: var(--px6);
+    }
+    
+    nav.links-main::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        width: var(--px5);
+        height: var(--marker-h, 0px);
+        transform: translateY(var(--marker-y, 0px));
+        background-color: var(--color--accent);
+        opacity: 0;
+        pointer-events: none;
+    }
+    
+    nav.links-main.has-marker::before {
+        opacity: 1;
+    }
+    
+    nav.links-main.marker-ready::before {
+        transition:
+            transform var(--transition-smooth),
+            height var(--transition-smooth),
+            opacity var(--transition-snappy);
+    }
+    
+    html.update--none .update-wrapper,
+    html.update--none .update-sidebar,
+    html.update--corner .update-sidebar,
+    html.update--sidebar .update-wrapper {
+        display: none;
+    }
+    html.update--sidebar .update-sidebar {
+        display: block;
+    }
+
+        
+    /* --------LAYOUT: RIGHT SIDEBAR */
+    
+    html.layout--right {
+        main {
+            flex-direction: row-reverse;
+        }
+        
+        .sidebar-content {
+            text-align: left;
+        }
+        
+        nav.links-main ul {
+            border-inline-start: var(--px1) solid var(--color--border);
+            padding-inline-start: var(--space-lg);
+        }
+        
+        nav.links-main::before {
+            left: calc(-1 * var(--px2));
+        }
+        
+        .archive-summary {
+            text-align: right;
+        }
+    }
+    
+    /* --------LAYOUT: LEFT SIDEBAR */
+    
+    html.layout--left {
+        main {
+            flex-direction: row;
+        }
+        
+        .sidebar-content {
+            text-align: right;
+        }
+
+        nav.links-main ul {
+            border-inline-end: var(--px1) solid var(--color--border);
+            padding-inline-end: var(--space-lg);
+        }
+        nav.links-main::before {
+            right: calc(-1 * var(--px2));
+        }
+    
+        ul.feat {
+            justify-content: end;
+        }
+    }
+}
+
+/* -------- LAYOUT: CENTER POST COLUMN ----------------------------------- */
+
+@media (min-width: calc({select:Post Width} + {select:Sidebar Width} + {select:Sidebar Width} + {select:Layout Gap} + {select:Layout Gap} + 15rem)) {
+    
+    html.layout--center-post.layout--left main {
+        margin-inline-end: calc(
+            var(--layout--sidebar-width) + var(--layout--gap)
+        );
+    }
+    
+    html.layout--center-post.layout--right main {
+        margin-inline-start: calc(
+            var(--layout--sidebar-width) + var(--layout--gap)
+        );
+    }
+}
+</style>
+<style id="custom">{CustomCSS}</style>
 </head>
-<body class="{select:Blog layout}">
 
-<svg height="0" width="0" class="hide-it"><defs><clipPath id="blob" clipPathUnits="objectBoundingBox"><path d="M0.5,0.053c0.266,-0.074 0.242,0.198 0.44,0.447c0.161,0.204 -0.209,0.435 -0.44,0.455c-0.275,0.023 -0.516,-0.183 -0.471,-0.455c0.037,-0.217 0.235,-0.382 0.471,-0.447Z"></path></clipPath></defs></svg>
+<body>
 
-<div class="page-container">
+<div class="corner-controls tooltip-nowrap">
+    <a
+        class="corner-controls__item view-dashboard"
+        data-tooltip="View blog on dashboard"
+        href="https://www.tumblr.com/{PlaintextName}">
+        <span data-lucide="eye"></span>
+        <span class="sr-only">View blog on dashboard</span>
+    </a>
+    
+    <button
+        class="corner-controls__item tumblr-controls"
+        data-tooltip="Open Tumblr controls"
+        type="button"
+        aria-label="Tumblr controls">
+        <span data-lucide="settings"></span>
+    </button>
+
+    <button
+        class="corner-controls__item theme-toggle"
+        aria-label=""
+        type="button"
+        data-tooltip="Theme toggle">
+        <span class="theme-light" data-lucide="lightbulb"></span>
+        <span class="theme-system" data-lucide="blend"></span>
+        <span class="theme-dark" data-lucide="moon"></span>
+    </button>
+    
+    <div class="update-wrapper is-corner">
+    
+        <button
+            class="corner-controls__item update-toggle"
+            id="update-toggle"
+            type="button"
+            aria-label="Updates"
+            aria-expanded="false"
+            aria-controls="update-content"
+            data-tooltip="Show updates">
+            <span data-lucide="bell"></span>
+        </button>
+    
+        <div
+            class="update-content"
+            id="update-content"
+            aria-labelledby="corner-updates-heading"
+            hidden>
+            <h2 class="sr-only" id="corner-updates-heading">Updates</h2>
+            <div class="update-inner">
+                {block:ifUpdateText}
+                    <div class="update-text">
+                        {text:Update text}
+                    </div>
+                {/block:ifUpdateText}
+                <hr aria-hidden="true">
+                {block:ifstatus1}
+                <div class="status">
+                    {block:ifstatus1Icon}
+                        <span data-lucide="{text:status 1 Icon}"></span>
+                    {/block:ifstatus1Icon}
+                    <span>{text:status 1}</span>
+                </div>
+                {/block:ifstatus1}
+                
+                {block:ifstatus2}
+                <div class="status">
+                    {block:ifstatus2Icon}
+                        <span data-lucide="{text:status 2 Icon}"></span>
+                    {/block:ifstatus2Icon}
+                    <span>{text:status 2}</span>
+                </div>
+                {/block:ifstatus2}
+                
+                {block:ifstatus3}
+                <div class="status">
+                    {block:ifstatus3Icon}
+                        <span data-lucide="{text:status 3 Icon}"></span>
+                    {/block:ifstatus3Icon}
+                    <span>{text:status 3}</span>
+                </div>
+                {/block:ifstatus3}
+                
+                {block:ifstatus4}
+                <div class="status">
+                    {block:ifstatus4Icon}
+                        <span data-lucide="{text:status 4 Icon}"></span>
+                    {/block:ifstatus4Icon}
+                    <span>{text:status 4}</span> 
+                </div>
+                {/block:ifstatus4}
+            </div>
+        </div>
+        
+    </div> <!--END update-wrapper-->
+
+    <button
+        class="corner-controls__item scroll-to-top"
+        type="button"
+        aria-label="{lang:Back to top}"
+        data-tooltip="{lang:Back to top}">
+        <span data-lucide="chevron-up"></span>
+    </button>
+</div>
 
 <main>
-
-<aside>
-    <div class="sb-inner flex">
-        {block:IfSidebarImageImage}
-            <div class="sidebar-icon flex {select:Sidebar image shape}">
-                <img class="sb-image-light" src="{image:Sidebar image}"/>
-                <img class="sb-image-dark" src="{image:Sidebar image dark mode}"/>
-            </div>
-        {/block:IfSidebarImageImage}
+    <aside class="sidebar-container">
+        <div class="sidebar-content">
         
-        {block:ifCustomTitle}
-            <div class="sb-title">{text:Custom title}</div>
-        {/block:ifCustomTitle}
-        
-        {block:ifCustomDescription}
-            <div class="sb-description">{text:Custom Description}</div>
-        {/block:ifCustomDescription}
-        
-        <div class="dots">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-        
-        <form class="search flex align-center" action="/search" method="get">
-            <button class="search" aria-label="click to search" type="submit">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" icon-name="search" class="lucide lucide-search"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-            </button>
-            <input type="text" name="q" value="{SearchQuery}" placeholder="search" autocomplete="off"/>
-        </form>
-        
-        <nav class="menu" aria-label="primary navigation">
-            <ul>
-                <li><a class="{block:HomePage}current-page{/block:HomePage}" href="{BlogURL}">{text:Home Link Title}</a></li>
+            {block:IfLIGHTSidebarImage}
+                <div class="sidebar-image">
+                    <img
+                        {block:IfDARKSidebarImage}
+                        class="sidebar-image__light"
+                        {/block:IfDARKSidebarImage}
+                        src="{image:LIGHT Sidebar}" alt=""/>
                     
-                {block:AskEnabled}
-                {block:ifAskLinkTitle}
-                <li><a class="{block:AskPage}current-page{/block:AskPage}" href="/ask">{text:Ask Link Title}</a></li>
-                {/block:ifAskLinkTitle}
-                {/block:AskEnabled}
-                    
-                {block:HasPages}{block:Pages}
-                <li><a class="{CurrentState}" href="{URL}">{Label}</a></li>
-                {/block:Pages}{/block:HasPages}
-                    
-                {block:SubmissionsEnabled}
-                <li><a href="/submit">{SubmitLabel}</a></li>
-                {/block:SubmissionsEnabled}
-                    
-                {block:ifArchiveLinkTitle}
-                <li><a href="/archive">{text:Archive Link Title}</a></li>
-                {/block:ifArchiveLinkTitle}
-            </ul>
-        </nav>
-    </div>
-</aside>
-
-<section>
-
-{block:posts inlineMediaWidth="1280" inlineNestedMediaWidth="1280"}
-
-    <article id="post-{PostID}" class="{posttype}-post posts">
-    
-        <div class="post-content">
-        
-            {block:Photo}
-                <a class="legacy-photo photo-single"  onclick="Tumblr.Lightbox.init([{ width: {PhotoWidth-HighRes}, height: {PhotoHeight-HighRes}, low_res: '{PhotoURL-500}', high_res: '{PhotoURL-HighRes}' }]); $('body').toggleClass('tumblr_lightbox_active'); return false"><img src="{PhotoURL-HighRes}"></a>
-            {/block:Photo}
-
-            {block:Photoset}
-                <div class="legacy-photoset photo-slideshow" id="photoset_{PostID}" data-layout="{PhotosetLayout}">
-                    {block:Photos}<div class="photo-data"><div class="pxu-photo"><img src="{PhotoURL-500}" width="{PhotoWidth-500}" height="{PhotoHeight-500}" data-highres="{PhotoURL-HighRes}" data-width="{PhotoWidth-HighRes}" data-height="{PhotoHeight-HighRes}"></div><a class="tumblr-box" rel="post-{PostID}" href="{PhotoURL-HighRes}"></a></div>{/block:Photos}</div>
-            {/block:Photoset}
-
-            {block:Panorama}
-                <div class="legacy-photo"><img src="{photourl-panorama}" alt="{photoalt}"></div>
-            {/block:Panorama}
-
-            {block:Quote}
-                <div class="caption">
-                    <p class="npf_quote">{Quote}</p>
-                    <p class="source">-{Source}</p>
+                    {block:IfDARKSidebarImage}
+                    <img
+                        class="sidebar-image__dark"
+                        src="{image:DARK Sidebar}" alt=""/>
+                    {/block:IfDARKSidebarImage}
+                    <div aria-hidden="true" class="deco"></div>
                 </div>
-            {/block:Quote}
-
-            {block:Chat}
-                <div class="caption">
-        	        {block:Lines}
-        	        <p class="npf_chat">
-        		        {block:Label}
-        		        <span class="label">{Label}</span>
-        		        {/block:Label}
-        		        {Line}
-        	        </p>
-        	        {/block:Lines}
-                </div>
-            {/block:Chat}
-
-            {block:link}
-                <div class="npf-link-block {block:Thumbnail}has-poster"{/block:Thumbnail}>
-                    <a {Target} href="{URL}" class="link">
-                        <div {block:Thumbnail}class="poster" style="background:url({Thumbnail-HighRes}); background-position: 50%; background-repeat: no-repeat; background-size: cover; background-clip: content-box;"{/block:Thumbnail}>
-                            <div class="title">{Name}</div>
-                        </div>
-                        <div class="bottom">
-                            {block:Excerpt}<div class="description">{Excerpt}</div>{/block:Excerpt}
-                            {block:Host}<div class="site-name">{Host}</div>{/block:Host}
-                        </div>
-                    </a>
-                </div>
-            {/block:link}
-    
-            {block:Video}
-                <div class="video">
-                    {Video-700}
-                </div>
-            {/block:Video}
-
-                {block:Audio}
-                    <!-- legacy audio -->
-                    <figure class="tmblr-full">
-                        <figcaption class="audio-caption legacy">
-                            <div class="audio-info">
-                                <span class="tmblr-audio-meta audio-details">
-                                    {block:TrackName}<span class="tmblr-audio-meta title">{TrackName}</span>{/block:TrackName}
-                                    {block:Artist}<span class="tmblr-audio-meta artist">{Artist}</span>{/block:Artist}
-                                    {block:Album}<span class="tmblr-audio-meta album">{Album}</span>{/block:Album}
-                                </span>
-                                {block:AlbumArt}<img class="album-cover" src="{AlbumArtURL}" alt="image"/>{/block:AlbumArt}
-                            </div>
-                        </figcaption>
-                        {block:AudioPlayer}{AudioPlayer}{/block:AudioPlayer}
-                    </figure>
-                {/block:Audio}
-
-
-            {block:Answer}
-                <div class="ask-container">
-                    <div class="ask-user-wrap gap1 flex align-center">
-                        <img src="{AskerPortraitURL-48}">
-                        <div class="ask-user-text flex">
-                            <span>{Asker}</span>
-                            <span>sent a message</span>
-                        </div>
-                    </div>
-        	        <div class="question">
-                        {Question}
-        	       </div>
-                </div>
-        
-                {block:NotReblog}
-                    <div class="replies">{Answer}</div>
-                {/block:NotReblog}
-        
-                {block:Answerer}
-                    <div class="ask-container rb-answer">
-                        <div class="ask-user-wrap flex gap1 align-center">
-                            <img src="{AnswererPortraitURL-48}">
-                            <div class="ask-user-text flex">
-                                <span>{Answerer}</span>
-                                <span>answered</span>
-                            </div>
-                        </div>
-            	        <div class="question">
-                            {Answer}
-            	       </div>
-                    </div>
-                {/block:Answerer}
-            {/block:Answer}
-    
-    
-            <div class="caption {block:notreblog} original-post {/block:notreblog}">
-                {block:Text}
-                    {block:Title}<h2>{Title}</h2>{/block:Title}
-                {/block:Text}
-                
-                {block:Link}
-                    {block:Description}
-                    {block:NotReblog}{Description}{/block:NotReblog}
-                    {/block:Description}
-                {/block:Link}
-                
-                {block:notreblog}
-                {block:caption}{Caption}{/block:caption}
-                {block:Text}<div class="reblog-content original">{Body}</div>{/block:Text}
-                
-                {/block:notreblog}
-                
-                {block:Rebloggedfrom}
-                    {block:Reblogs}
-                    <div class="reblogs" {block:Quote}style="display:none;"{/block:Quote}>
-                        <div class="reblog-header {block:IsOriginalEntry}original{/block:IsOriginalEntry} flex align-center gap1">
-                            <img src="{PortraitURL-64}" alt="{username}'s avatar">
-                            {block:IsActive}
-        			        <a class="user flex align-center" target="_blank" href="{Permalink}">{Username}</a>
-        			        {/block:IsActive}
-        			        {block:IsDeactivated}
-        		            <span class="user flex align-center deactivated" aria-label="user deactivated">{Username}</span>
-        			        {/block:IsDeactivated}
-                        </div>
+            {/block:IfLIGHTSidebarImage}
+            
+            {block:ifSidebarTitle}
+                <h1 id="sidebar-title">{text:SIDEBAR Title}</h1>
+            {/block:ifSidebarTitle}
+            {block:ifNotSidebarTitle}
+                <h1 class="sr-only">{name}</h1>
+            {/block:ifNotSidebarTitle}
                         
-                        <div class="reblog-content">
-                            {Body}
-                        </div>
-                    </div>
-                    {/block:Reblogs}
-                {/block:RebloggedFrom}
-            </div>
-    
-        </div><!-- post-content end -->     
-    
-        {block:Date}
-            <footer class="info">
-                
-                {block:IndexPage}
-                <div class="info-inner flex gap2 align-center">
-
-                    <div class="numbers flex gap2 align-center">
-                        {block:PinnedPostLabel}
-        		        <div id="pinned">
-        				    <span aria-label="show tags" title="pinned post" class="{select:Post info} info-icon">
-        				        <i class="ph ph-bookmark-simple"></i>
-        				    </span>
-        				    <span class="{select:Post info} info-text">pinned</span>
-        			    </div>
-        	           {/block:PinnedPostLabel}
-    	           
-    	           
-                        <a class="date" aria-label="published date" title="{TimeAgo}" href="{Permalink}">
-                            <span>{DayOfWeek}</span>
-                            <span>{ShortMonth} {DayOfMonth}{DayOfMonthSuffix}</span>
-                            <span class="between"></span>
-                        </a>
-
-                        <span class="notecount">{NoteCountWithLabel}</span>
-                    </div>
-                    
-                    <div class="line-xl"></div>
-                    
-                    
-                    <div class="interact flex align-center">
-                        {block:HasTags}
-                            {block:IndexPage}
-                			    <div class="toggle-tags {select:Display tags}" aria-label="show tags">
-                				    <span title="show tags" class="{select:Post info} info-icon">
-                				        <i class="ph ph-tag"></i>
-                				    </span>
-                				    <span class="{select:Post info} info-text">tags</span>
-                			    </div>
-            			    {/block:IndexPage}
-        			    {/block:HasTags}
-
-        				<a class="custom-like-container {select:Post info} lide" href="#" aria-label="like post">{LikeButton}
-        					<span class="{select:Post info} info-icon custom-like-icon">
-        					    <i class="ph ph-heart-straight"></i>
-        					</span>
-        					<span class="{select:Post info} info-text custom-like-text">like</span>
-        				</a>
-
-        				<a class="rb" href="{ReblogURL}" target="_blank" aria-label="replog post">
-        				    <span class="{select:Post info} info-icon" title="reblog">
-        					    <i class="ph-fill ph-arrow-clockwise"></i>
-        				    </span>
-        				    <span class="{select:Post info} info-text">reblog</span>
-                        </a>
-                    </div>
+            {block:ifSidebarDescription}
+                <div id="sidebar-description">
+                    {text:Sidebar Description}
                 </div>
-                {/block:IndexPage}
-                
-                            
-                {block:HasTags}
-                    <div class="tags-container {block:IndexPage}{select:Display tags}{/block:IndexPage}">
-                        <div class="tags flex gap1 wrap">
-                            {block:Tags}
-                            <a href="{TagURL}">#{Tag}</a>
-                            {/block:Tags}
-                        </div>
+            {/block:ifSidebarDescription}
+            
+            <div class="dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <form
+                class="search-form"
+                role="search"
+                action="/search"
+                method="get">
+                <label for="search-input" class="sr-only">
+                    Search {PlaintextName}
+                </label>
+                <input
+                    id="search-input"
+                    class="search-input"
+                    type="search"
+                    name="q"
+                    value="{SearchQuery}"
+                    placeholder="Search"
+                    autocomplete="off"
+                    enterkeyhint="search"
+                    spellcheck="false" />
+                <button
+                    class="search-submit"
+                    type="submit"
+                    aria-label="Submit search">
+                    <span data-lucide="search"></span>
+                </button>
+            </form>
+
+             <nav class="links-main" aria-label="Primary navigation">
+                <ul>
+                    <li>
+                        <a href="{BlogURL}">
+                            {text:Home Link Label}
+                        </a>
+                    </li>
+                    {block:AskEnabled}
+                        {block:ifAskLinkLabel}
+                            <li>
+                                <a href="/ask">
+                                    {text:Ask Link Label}
+                                </a>
+                            </li>
+                        {/block:ifAskLinkLabel}
+                    {/block:AskEnabled}
+                    
+                    {block:SubmissionsEnabled}
+                        {block:ifSubmitLinkLabel}
+                            <li>
+                                <a href="/submit">
+                                    {text:Submit Link Label}
+                                </a>
+                            </li>
+                        {/block:ifSubmitLinkLabel}
+                    {/block:SubmissionsEnabled}
+                    
+                    {block:ifArchiveLinkLabel}
+                        <li>
+                            <a href="/archive">
+                                {text:Archive Link Label}
+                            </a>
+                        </li>
+                    {/block:ifArchiveLinkLabel}
+                    
+                    {block:HasPages}
+                        {block:Pages}
+                            <li class="featured-tag featured-tag--inline">
+                                <a class="featured-tag-link" href="{URL}">
+                                    <span class="tagname">{Label}</span>
+                                    <span class="total" aria-live="polite"></span>
+                                </a>
+                            </li>
+                        {/block:Pages}
+                    {/block:HasPages}
+                </ul>
+            </nav>
+    
+            {block:HasPages}
+            <nav class="featured-tags" aria-label="Featured Tags">
+                <ul class="feat">
+                    {block:Pages}
+                        <li>
+                            <a class="featured-tag-link" href="{URL}">
+                                <span class="tagname">{Label}</span>
+                                <span class="total" aria-live="polite"></span>
+                            </a>
+                        </li>
+                    {/block:Pages} 
+                </ul>
+            </nav>
+            {/block:HasPages}
+            
+            <section class="update-sidebar" aria-labelledby="update-sidebar-heading">
+                <h2 class="sr-only" id="update-sidebar-heading">Updates</h2>
+                <hr aria-hidden="true">
+                <div class="update-inner">
+                    {block:ifUpdateText}
+                        <div class="update-text">{text:Update text}</div>
+                    {/block:ifUpdateText}
+                    
+                    {block:ifstatus1}
+                    <div class="status">
+                        {block:ifstatus1Icon}
+                            <span data-lucide="{text:status 1 Icon}"></span>
+                        {/block:ifstatus1Icon}
+                        <span>{text:status 1}</span>
                     </div>
-                {/block:HasTags}
+                    {/block:ifstatus1}
+                    
+                    {block:ifstatus2}
+                    <div class="status">
+                        {block:ifstatus2Icon}
+                            <span data-lucide="{text:status 2 Icon}"></span>
+                        {/block:ifstatus2Icon}
+                        <span>{text:status 2}</span>
+                    </div>
+                    {/block:ifstatus2}
+                    
+                    {block:ifstatus3}
+                    <div class="status">
+                        {block:ifstatus3Icon}
+                            <span data-lucide="{text:status 3 Icon}"></span>
+                        {/block:ifstatus3Icon}
+                        <span>{text:status 3}</span>
+                    </div>
+                    {/block:ifstatus3}
+                    
+                    {block:ifstatus4}
+                    <div class="status">
+                        {block:ifstatus4Icon}
+                            <span data-lucide="{text:status 4 Icon}"></span>
+                        {/block:ifstatus4Icon}
+                        <span>{text:status 4}</span> 
+                    </div>
+                    {/block:ifstatus4}
+                </div>
+            </section>
+        </div>
+    </aside>
+
+    <section class="content-column">
+        {block:TagPage}
+            <div
+                class="archive-summary"
+                role="status"
+                aria-label="Post results summary">
+                <span>{lang:TagResultCount posts tagged Tag 2}</span>
+                <span>{lang:Page CurrentPage of TotalPages}</span>
+                {block:NoTagPage}<span>No results.</span>{/block:NoTagPage}
+            </div>
+        {/block:TagPage}
+        
+        {block:SearchPage}
+            <div
+                class="archive-summary"
+                role="status"
+                aria-label="Post results summary">
+                <span>
+                    {lang:Showing SearchResultCount results for SearchQuery 2}
+                    {block:NoSearchResults}
+                        {lang:No posts containing SearchQuery}
+                    {/block:NoSearchResults}
+                </span>
+            </div>
+        {/block:SearchPage}
+        
+        {block:DayPage}
+            <div
+                class="archive-summary"
+                role="status"
+                aria-label="Post results summary">
+                {lang:Viewing everything posted on Month DayOfMonth Year}
+            </div>
+        {/block:DayPage}
+    
+        <script>
+            window.blogName = {JSName};
+        </script>
+    
+        {block:Posts}
+            <article
+                id="post-{PostID}"
+                class="entry"
+                data-blog-url="{BlogURL}"
+                data-blog-avatar="{PortraitURL-64}"
+                data-page-title="{block:Title}{Title}{/block:Title}">
+        
+                <div class="npf_data" hidden aria-hidden="true">{NPF}</div>
                 
                 {block:PermalinkPage}
-                    <div class="permalink-container">
-                        <div class="permalink-date flex align-center gap1">
-                            posted at {12Hour}:{Minutes} {CapitalAmPm} <span class="dot"></span>	{ShortMonth} {DayOfMonth}, {Year}
-                        </div>
-                        
-                        {block:RebloggedFrom}
-                            <div class="permalink-reblogged flex"> 
-                			    <div class="from flex align-center">
-                			        Created by 
-                			        <img src="{ReblogRootPortraitURL-40}"/>
-                			        <a href="{ReblogRootURL}">{ReblogRootName}</a>
-                			    </div>
-                			    
-                			    <div class="from flex align-center">
-                			        Reblogged from
-                			        <img class="circle" src="{ReblogParentPortraitURL-40}" />
-                			        <a href="{ReblogParentURL}">{ReblogParentName}</a>
-                			     </div>
-                            </div>
-                        {/block:RebloggedFrom}
-                        
-                        {block:ContentSource}
-                            <span class="permalink-source">Source: <a href="{SourceURL}">{SourceTitle}</a></span>
-                        {/block:ContentSource}
+                    <div class="page_body_raw" hidden aria-hidden="true">
+                        <template>
+                            {Body}
+                        </template>
                     </div>
                 {/block:PermalinkPage}
-            </footer>
-        {/block:Date}
-    </article>
-    
-    {block:PostNotes}
-        <div class="notes-container box">
-            <span class="note-counter">{NoteCountWithLabel}</span>
-            {PostNotes-64}
-        </div>
-    {/block:PostNotes}
-    
-    {/block:Posts}
         
-    {block:Pagination}
-        <div class="pagi-wrap">
-            <nav class="pagi flex gap3 align-center" role="pagigation" aria-label="Pagination">
-                <a {block:PreviousPage} href="{PreviousPage}" title="prev page"{/block:PreviousPage} class="flex{block:PreviousPage}has_{/block:PreviousPage}page">
-                            <span class="pagi-icon flex"><i class="ph ph-arrow-left"></i></span>
-                </a>
-                <span class="current_page">page {CurrentPage} out of {TotalPages}</span>
+                <div class="post-shell">
+                    {block:Date}
+                        <header class="post-header">
+                            <div class="user-header"></div>
+                        </header>
+                    {/block:Date}
+        
+                    <section class="post-content">
+                        {block:AskPage}
+                            <div class="post_body">
+                                <h2 class="post-heading1">{AskLabel}</h2>
+                                {block:ifAskPageIntro}
+                                    <div>{text:Ask Page Intro}</div>
+                                {/block:ifAskPageIntro}
+                                {Body}
+                            </div>
+                        {/block:AskPage}
+                        {block:SubmitPage}
+                            <div class="post_body">
+                                <h2 class="post-heading1">{SubmitLabel}</h2>
+                                {block:ifSubmitPageIntro}
+                                    <div>{text:Submit Page Intro}</div>
+                                {/block:ifSubmitPageIntro}
+                                {Body}
+                            </div>
+                        {/block:SubmitPage}
+                    </section>
+                </div><!-- post-shell END-->
+        
+                {block:Date}
+                    <!-- POST FOOTER -->
+                    <footer class="post-footer">
+                    
+                        {block:PermalinkPage}
+                            {block:ContentSource}
+                                <div class="permalink__source">
+                                    <b>{lang:Source}:</b>&nbsp;<a href="{SourceURL}">{SourceTitle}</a>
+                                </div>
+                            {/block:ContentSource}
+                        {/block:PermalinkPage}
+                        
+                        {block:Submission}
+                            <a
+                                class="submitter"
+                                data-tooltip="Submitted by {Submitter}"
+                                href="{SubmitterURL}">
+                                <span data-lucide="file-plus-corner"></span>
+                                <span class="sr-only">Post submitted by </span>{Submitter}
+                            </a>
+                        {/block:Submission}
+                        
+                        <div class="post-footer__inner">
+                            <div class="post-footer__info">
+                            
+                                {block:PinnedPostLabel}
+                                    <div class="pinned">
+                                        <span class="controls__icon" data-tooltip="{PinnedPostLabel}" aria-label="{PinnedPostLabel}" data-lucide="pin"></span>
+                                        <span class="controls__text">{PinnedPostLabel}</span>
+                                    </div>
+                                {/block:PinnedPostLabel}
+                                
+                                <a
+                                    class="date"
+                                    href="{Permalink}"
+                                    data-tooltip="{TimeAgo}"
+                                    aria-label="Posted on {DayOfMonth} {Month} {Year}">
+                                    <time
+                                        datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}T{24HourWithZero}:{Minutes}:{Seconds}">
+                                        <span class="weekday">{DayOfWeek}</span>
+                                        <span>{ShortMonth} {DayOfMonth}{DayOfMonthSuffix}{block:PermalinkPage}, {Year}{/block:PermalinkPage}</span>
+                                    </time>
+                                </a>
+                                
+                                {block:IndexPage}
+                                    <span class="divider-ball" aria-hidden="true"></span>
+                                    <a
+                                        class="notecount has-label"
+                                        href="{Permalink}#notes"
+                                        data-tooltip="{NoteCountWithLabel}"
+                                        aria-label="{NoteCountWithLabel}"
+                                    >{NoteCount}</a>
+                                {/block:IndexPage}
+                            </div>
+                            
+                            <div class="post-info_divider" aria-hidden="true"></div>
+                            
+                               <div 
+                                    class="controls"
+                                    role="group"
+                                    aria-label="Post actions">
+                                
+                                {block:IndexPage}
+                                    {block:HasTags}
+                                        <button
+                                            class="controls__item controls__tag"
+                                            type="button"
+                                            data-tooltip="Show Tags"
+                                            aria-expanded="false"
+                                            aria-controls="tags-wrapper-{PostID}">
+                                            <span class="controls__icon controls__icon-tag" data-lucide="tag"></span>
+                                            <span class="controls__text">Tags</span>
+                                        </button>
+                                    {/block:HasTags}
+                                {/block:IndexPage}
+                                
+                                <a
+                                    class="controls__item"
+                                    href="{ReblogURL}"
+                                    data-tooltip="Reblog post"
+                                    aria-label="Reblog post">
+                                    <span class="controls__icon controls__icon-reblog" data-lucide="repeat-2"></span>
+                                    <span class="controls__text">Reblog</span>
+                                </a>
+            
+                                <div class="controls__item controls__like">
+                                    {LikeButton}
+                                    <span class="controls__icon controls__icon-like" data-lucide="heart"></span>
+                                    <span class="controls__text controls__like-text">Like</span>
+                                    <span class="sr-only like-status" aria-live="polite" aria-atomic="true"></span>
+                                </div>
+                                
+                            </div>
+                            
+                        </div><!-- post-footer__inner END-->
+            
+                        {block:HasTags}
+                            <div class="tags-wrapper" id="tags-wrapper-{PostID}">
+                                <div class="tags">
+                                    <span class="sr-only">Tagged with: </span>
+                                    {block:Tags}
+                                        <a href="{TagURL}">#{Tag}</a>
+                                    {/block:Tags}
+                                </div>
+                            </div>
+                        {/block:HasTags}
+                    </footer>
+        
+                    {block:PostNotes}
+                        <section id="notes" aria-label="Post notes">
+                            <div class="permalink__notes">
+                                <span data-lucide="messages-circle"></span>
+                                {NoteCountWithLabel}
+                            </div>
+                            {block:RebloggedFrom}
+                                <div class="permalink__from-wrap">
+                                    <div class="permalink__from">
+                                        <img src="{ReblogRootPortraitURL-64}" alt="">
+                                        <span>{lang:Originally from ReblogRootName 2}</span>
+                                    </div>
+                                    <div class="permalink__from">
+                                        <img src="{ReblogParentPortraitURL-64}" alt="">
+                                        <span>{lang:Reblogged from ReblogParentName 2}</span>
+                                    </div>
+                                </div>
+                            {/block:RebloggedFrom}
+                            {PostNotes-64}
+                        </section>
+                    {/block:PostNotes}
+                {/block:Date}
+                
+            </article>
+        {/block:Posts}
     
-                <a {block:NextPage} href="{NextPage}" title="next page"{/block:NextPage} class="flex {block:NextPage}has_{/block:NextPage}page">
-                    <span class="pagi-icon flex"><i class="ph ph-arrow-right"></i></span>
-                </a>
+        {block:DayPagination}
+            <nav class="pagination day" aria-label="Daily archive navigation">
+            
+                {block:NextDayPage}
+                    <a href="{NextDayPage}" aria-label="Next day {DayOfMonth} {Month}, {Year}">
+                        <span class="pagination__icon" data-lucide="move-left"></span>
+                        <span class="pagination__label">{DayOfMonth} {ShortMonth} {Year}</span>
+                    </a>
+                {/block:NextDayPage}
+
+                
+                {block:PreviousDayPage}
+                    <a href="{PreviousDayPage}" aria-label="Previous day {DayOfMonth} {Month}, {Year}">
+                        <span class="pagination__label">{DayOfMonth} {ShortMonth} {Year}</span>
+                        <span class="pagination__icon" data-lucide="move-right"></span>
+                    </a>
+                {/block:PreviousDayPage}
+                
             </nav>
-        </div>
-    {/block:Pagination}
-</section>
+        {/block:DayPagination}
+    
+        {block:Pagination}
+            <nav class="pagination" aria-label="Post navigation">
+            
+                <a {block:PreviousPage}
+                    href="{PreviousPage}"
+                    data-tooltip="{lang:Newer posts}"
+                    aria-label="{lang:Newer posts}" 
+                   {/block:PreviousPage}>
+                    <span class="pagination__icon" data-lucide="move-left"></span>
+                </a>
+                
+                <span class="pagination__of">{lang:Page CurrentPage of TotalPages}</span>
+                
+                <a {block:NextPage}
+                    href="{NextPage}"
+                    data-tooltip="{lang:Older posts}"
+                    aria-label="{lang:Older posts}"
+                   {/block:NextPage}>
+                    <span class="pagination__icon" data-lucide="move-right"></span>
+                </a>
+                
+            </nav>
+        {/block:Pagination}
+    </section>
 
 </main>
 
-<footer class="footer-bottom flex centered">
-    <div class="footer-bottom-inner">
-        Theme by © <a target="_blank" href="https://mournstera.tumblr.com">mournstera</a>.
+<footer class="page-bottom">
+    <div class="page-bottom__inner">
+        <!--Do not touch credit-link in any way. --> 
+        <p class="mournstera">Broek Theme &copy;
+            <a
+                href="https://mournstera.tumblr.com"
+                aria-label="Mournstera (opens in a new tab)"
+                target="_blank"
+                rel="noopener noreferrer">Mournstera</a>.
+        </p>
     </div>
 </footer>
 
-</div> <!-- end .paige -->
+<svg focusable="false" aria-hidden="true" height="0" width="0" style="position:absolute; width:0px; height:0px;"><clipPath id="blob1" clipPathUnits="objectBoundingBox"><path d="M0.5,0.053c0.266,-0.074 0.242,0.198 0.44,0.447c0.161,0.204 -0.209,0.435 -0.44,0.455c-0.275,0.023 -0.516,-0.183 -0.471,-0.455c0.037,-0.217 0.235,-0.382 0.471,-0.447Z"></path></clipPath></svg><svg focusable="false" aria-hidden="true" viewBox="0 0 390.3 414.4" height="0" width="0" style="position:absolute; width:0px; height:0px;"><clipPath id="blob2" clipPathUnits="objectBoundingBox" transform="scale(0.002562, 0.002413)"><path class="st0" d="M276.8,56.9c23.5,25.9,33.9,61.3,53.7,95.3c19.8,33.9,49,66.4,57.3,104.6c8.2,38.2-4.5,82.3-35.2,102.2 c-30.6,20-79.2,15.8-121.3,23.7c-42.1,7.8-77.8,27.6-118.6,31.1c-40.9,3.5-86.9-9.3-99.3-41.4c-12.3-32.1,8.9-83.4,8.9-127.5 c0-44.2-21.1-81.2-22.3-121.6C-1.1,82.9,17.9,39,51.2,17.6C84.6-3.9,132.3-2.9,174.5,5.8S253.3,30.9,276.8,56.9z"/></clipPath></svg>
 
-<div class="top-corner flex gap3">
-    <button class="controls corner-icon" title="tumblr controls" aria-label="open tumblr controls" type="button">
-        <div class="line-container">
-		    <div class="line-controls"></div>
-	    </div>
-    </button>
-    {block:ifDarkMode}
-        <button class="theme-toggle" title="dark & light mode" type="button">
-            <span class="toggle"></span>
-        </button>
-    {/block:ifDarkMode}
-</div>
-
-<div class="update-tab {select:Update Tab} flex gap2"  aria-label="update-tab">
-    <button class="tab-toggle" title="update tab" aria-label="open update tab" type="button">
-        <span class="tab-icon">
-            <i class="ph ph-bell-simple-slash"></i>
-        </span>
-        <span class="tab-icon active">
-            <i class="ph ph-bell"></i>
-        </span>
-    </button>
-        	   
-    <div class="updates-container">
-        <div class="updates-inner">
-            
-            <div class="update-text">
-                <div class="update-title">{text:Update tab Title}</div>
-                {text:Update Tab text}
-            </div>
-            
-            {block:ifActivity1}
-            <div class="activity">
-                {block:ifActivity1Icon}<span class="act-icon flex"><i class="ph ph-{text:Activity 1 Icon}"></i></span>{/block:ifActivity1Icon}
-                <span>{text:Activity 1}</span>
-            </div>
-            {/block:ifActivity1}
-            
-            {block:ifActivity2}
-            <div class="activity">
-                {block:ifActivity2Icon}<span class="act-icon flex"><i class="ph ph-{text:Activity 2 Icon}"></i></span>{/block:ifActivity2Icon}
-                <span>{text:Activity 2}</span>
-            </div>
-            {/block:ifActivity2}
-            
-            {block:ifActivity3}
-            <div class="activity">
-                {block:ifActivity3Icon}<span class="act-icon flex"><i class="ph ph-{text:Activity 3 Icon}"></i></span>{/block:ifActivity3Icon}
-                <span>{text:Activity 3}</span>
-            </div>
-            {/block:ifActivity3}
-            
-            {block:ifActivity4}
-            <div class="activity">
-                {block:ifActivity4Icon}<span class="act-icon flex"><i class="ph ph-{text:Activity 4 Icon}"></i></span>{/block:ifActivity4Icon}
-                <span>{text:Activity 4}</span>
-            </div>
-            {/block:ifActivity4}
-        </div>
-    </div>
-</div>
-
-<div class="scroll-to-top"  title="scroll to top">
-    <span class="flex">
-        <i class="ph ph-caret-up"></i>
-    </span>
-</div>
-
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-<script src="https://static.tumblr.com/yxfeliq/hHwojmt8m/bctphotoset.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web"></script>
-<script src="https://static.tumblr.com/diajl5m/mobsquso5/unify_audio.js"></script>
-<script>
-
-$(document).ready(function () {
-    $(".photo-slideshow").pxuPhotoset({
-        lightbox: true,
-        rounded: false,
-        gutter: "{select:Photoset gutter}",
-        borderRadius: "0px",
-        photoset: ".photo-slideshow",
-        photoWrap: ".photo-data",
-        photo: ".pxu-photo",
-    });
-    
-    {block:ifHideTumblrControls}
-    // tumblr controls
-    $(".controls").click(function () {
-        $(".tmblr-iframe, .line-container").toggleClass("active");
-    });
-    {/block:ifHideTumblrControls}
-
-    // update tab
-    $(".tab-toggle").click(function () {
-        $(".updates-container").fadeToggle(50);
-        $(".tab-icon").toggleClass("active");
-    });
-    
-    {block:IndexPage}
-    // toggle tags
-    $(".toggle-tags").click(function (event) {
-        const $article = $(this).closest("article");
-        $article.find(".tags-container").slideToggle(600);
-        $(this).toggleClass("active");
-        event.preventDefault();
-    });
-    {/block:IndexPage}
-    
-    // scroll to top
-    const scrollToTopButton = $('.scroll-to-top');
-    scrollToTopButton.hide();
-    
-    $(window).scroll(function() {
-        const scrollPosition = $(this).scrollTop();
-        const offsetToShowButton = 100;
-    
-        if (scrollPosition > offsetToShowButton) {
-            scrollToTopButton.fadeIn(150);
-        } else {
-            scrollToTopButton.fadeOut(150);
-        }
-    });
-    scrollToTopButton.click(function() {
-        $('html, body').animate({scrollTop: 0}, 800);
-        return false;
-    });
-    
-    // note count
-    $(".notecount").each(function () {
-        let noteCount = +$(this).text().replace(/,/g, '').split(' ')[0];
-        if (noteCount >= 1000000) $(this).text((noteCount / 1000000).toFixed(2) + 'm notes');
-        else if (noteCount >= 1000) $(this).text((noteCount / 1000).toFixed(1) + 'k notes');
-    });
-});
-
-////////////////////////////////////// vanilla js
-
-// tooltip
-const commonOptions = {
-    theme: "custom",
-    arrow: false,
-    animation: "scale-subtle",
-    followCursor: true,
-    placement: "top",
-    touch: "hold",
-    animation: 'smooth-fade',
-};
-
-tippy(".post-icons.lide", {
-    ...commonOptions,
-    content: "like",
-});
-
-tippy("[title]", {
-    ...commonOptions,
-    content(reference) {
-        const title = reference.getAttribute("title");
-        reference.removeAttribute("title");
-        return title;
-    },
-});
-
-{block:ifDarkMode}
-// toggle dark/light
-const btns = document.querySelectorAll(".theme-toggle");
-
-btns.forEach((btn) => {
-    btn.addEventListener("click", function () {
-        const currentTheme =
-            document.documentElement.getAttribute("data-theme");
-        const targetTheme = currentTheme === "light" ? "dark" : "light";
-
-        document.documentElement.classList.add("theme-transition");
-        document.documentElement.setAttribute("data-theme", targetTheme);
-        localStorage.setItem("theme", targetTheme);
-
-        setTimeout(function () {
-            document.documentElement.classList.remove("theme-transition");
-        }, 50);
-    });
-});
-{/block:ifDarkMode}
-</script>
+<script src="https://static.tumblr.com/diajl5m/fN5tp4pci/post.js"></script>
+<script src="https://static.tumblr.com/diajl5m/RKitplejc/renderer.js"></script>
+<script src="https://static.tumblr.com/diajl5m/N98tplca2/ui.js"></script>
 
 </body>
-
-<script>
-// remove empty p tags
-for (const p of document.querySelectorAll('p')) {
-    if (p.innerHTML.trim() === '') {
-       p.remove()
-    }
-}
-// create posts array
-let posts = []
-{block:Posts} 
-    posts.push({ npf: JSON.parse({JSNPF}), id: {JSPostId}}) 
-{/block:Posts}
-
-//function for updating post types 
-function updateTypes(type, article) {
-    article.classList.remove('text-post')
-    article.classList.add(`${ type }-post`, 'npf-post')
-}
-
-// loop through array to get each post
-for (const post of posts) {
-   let npf = post.npf
-   let article = document.getElementById(`post-${post.id}`)
-   // select captions that have something in them
-   let caption = article.querySelector('.caption:is(:not(:empty))')
-   if (caption != null && article.classList.contains('text-post')) {
-      // if content exists
-      if (npf.trail.length || npf.content.length) {
-          // assign various post types based on NPF data
-            switch (npf.trail[0]?.content[0]?.type ?? npf.content[0].type) {
-            case 'image':
-               updateTypes('photos', article)
-               if (article.querySelector('.npf_row') == null) {
-                  caption.prepend(article.querySelector('figure'))
-               }
-               break
-            case 'video':
-               updateTypes('video', article)
-               let video = article.querySelector('figure')
-               caption.prepend(video)
-               break
-            case 'link':
-              updateTypes('link', article)
-            case 'audio':
-               updateTypes('audio', article)
-                break
-            case 'quote':
-                updateTypes('quote', article)
-            }
-          
-         // if there are photos
-         if (article.classList.contains('photos-post')) {
-            let photoset = document.createElement('div')
-            photoset.classList.add('npf-photos')
-            caption.prepend(photoset)
-            // find where a photoset would be split up by another content block
-            let photoBreak = article.querySelector('.reblog-content p, .reblog-content h1, .reblog-content h2, .reblog-content blockquote')
-            let elements = []
-            if (photoBreak) {
-               let prevElement = photoBreak.parentNode.firstElementChild
-               while (prevElement !== photoBreak) {
-                  elements.push(prevElement)
-                  prevElement = prevElement.nextElementSibling
-               }
-            }
-            // if there is nothing that breaks up the photoset, select all rows
-            else {
-               elements = article.querySelectorAll('.npf_row')
-            }
-            // move each row to the top
-            for (const el of elements) {
-               photoset.append(el)
-            }
-            if (article.querySelectorAll('.npf_row').length > 1) {
-                updateTypes('photoset', article)
-            }
-            else {
-                updateTypes('photo', article)
-            }
-         }
-         
-         // clean up any potential stray reblog headers
-         let reblogHeader = article.querySelector('.reblog-header')
-         let reblogContent = article.querySelector('.reblog-content')
-         if (reblogHeader?.nextElementSibling === reblogContent && reblogContent?.childElementCount === 0) {
-            reblogHeader.remove()
-            reblogContent.remove()
-         }
-      }
-   }
-}
-
-
-</script>
-
-<script>
-
-// wrap in div stuff
-const content = document.querySelectorAll(".reblog-content");
-let sections = []; // initialize empty array it'll be useful later !
-let temp_array = []; // will also be useful
-
-// We will re-create all the div "reblog-content".
-function removeAndReplace(content_div) {
-    content_div.replaceChildren();
-    let idx = 0;
-
-    for (const array_containing_the_arrays_of_child_nodes of sections) {
-        const div = document.createElement("div");
-        array_containing_the_arrays_of_child_nodes[0].classList.contains("npf_row") ? ++idx : null;
-        for (const child_nodes_array of array_containing_the_arrays_of_child_nodes) {
-            if (!child_nodes_array.classList.contains("npf_row")) {
-                content_div.appendChild(child_nodes_array);
-            } else {
-                div.appendChild(child_nodes_array);
-            }
-        }
-        div.classList.add(`more_photoset`);
-        div.children.length <= 0 ? null : content_div.appendChild(div);
-    }
-    sections = [];
-}
-
-function y() {
-    content.forEach((content) => {
-        const content_children = content.children;
-        for (let i = 0; i < content_children.length; ++i) {
-            const children = content_children[i];
-            if (!children.classList.contains("npf_row")) {
-                temp_array.length >= 1 ? sections.push(temp_array, [children]) : sections.push([children]);
-                temp_array = [];
-            } else {
-                temp_array.push(children);
-                if (content_children[content_children.length - 1] === children) {
-                    sections.push(temp_array);
-                    temp_array = [];
-                }
-            }
-        }
-        removeAndReplace(content);
-    });
-}
-
-y();
-
-</script>
-
 </html>
