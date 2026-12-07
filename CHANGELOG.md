@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.1 (08 December 2026)
+
+### Fixed
+
+- Update tab height changed to max-height.
+- Update tab status margins corrected.
+
 ## 3.0.0 (06 December 2026)
 
 ### New
